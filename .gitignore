@@ -1,0 +1,34 @@
+# Build artifacts & compiled extensions
+target/
+slay_sim/target/
+*.so
+*.pyd
+*.dll
+*.dylib
+*.rlib
+*.rmeta
+*.whl
+*.egg-info/
+Cargo.lock
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Game assets, weights & trajectory shards
+*.pck
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+*.zst
+host_*.toml
+data/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

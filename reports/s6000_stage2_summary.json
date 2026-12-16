@@ -1,0 +1,3203 @@
+{
+  "stage": "s6000",
+  "tag": "s6000_stage2_final",
+  "elapsed_s": 4607.8,
+  "episodes_target": 6000,
+  "episodes": 6000,
+  "zero_div": 5996,
+  "zero_div_pct": 99.93,
+  "steps_checked": 5268746,
+  "zero_diff_pct": 99.9,
+  "unique_diff_keys_total": 111,
+  "proto_error_count": 0,
+  "proto_errors_sample": [],
+  "scored_steps": 5268746,
+  "unplayed_scored_tail_steps": 1735,
+  "exact_sample_eq_steps": 5263538,
+  "exact_sample_eq_pct": 99.9012,
+  "exact_sample_eq_scored_steps": 5263538,
+  "exact_sample_eq_scored_pct": 99.9012,
+  "perm_id_pct": 100.0,
+  "cb_cr_eq_pct": 100.0,
+  "cb_cs_sh_mismatch": 0,
+  "cb_cs_sh_mismatch_examples": [],
+  "cb_record_guard_c": 0,
+  "cb_record_guard_r": 0,
+  "bucket_b_steps": 5208,
+  "bucket_b_reasons": {
+    "sample:raw": 4016,
+    "sample:counts": 1189,
+    "sample:rel": 3
+  },
+  "bucket_b_top1_pct_bf16": 94.6813,
+  "bucket_b_top1_pct_fp32": 95.7757,
+  "paired_top1_hits_bf16": 5268469,
+  "paired_top1_misses_bf16": 277,
+  "paired_top1_pct_bf16": 99.9947,
+  "paired_mean_kl_bf16": 1.58e-05,
+  "paired_max_kl_bf16": 5.624878,
+  "paired_top1_hits_fp32": 5268526,
+  "paired_top1_misses_fp32": 220,
+  "paired_top1_pct_fp32": 99.9958,
+  "paired_mean_kl_fp32": 1.57e-05,
+  "paired_max_kl_fp32": 5.544302,
+  "worst_case_top1_pct_bf16": 99.9618,
+  "worst_case_top1_pct_fp32": 99.9629,
+  "audit_eq": {
+    "steps": 6000,
+    "top1_pct_bf16": 100.0,
+    "max_ld_bf16": 0.0,
+    "mean_kl_bf16": 0.0,
+    "top1_pct_fp32": 100.0,
+    "max_ld_fp32": 8.106231689453125e-06,
+    "mean_kl_fp32": 0.0
+  },
+  "shard_control": {
+    "n": 11208,
+    "cs_vs_shard_top1_pct": 99.1524,
+    "rs_vs_shard_top1_pct": 97.0378,
+    "top1_gap_pp": 2.1146,
+    "cs_vs_shard_mean_kl": 3e-05,
+    "rs_vs_shard_mean_kl": 0.00745,
+    "audit_n": 6000,
+    "audit_cs_vs_shard_top1_pct": 99.0833,
+    "audit_rs_vs_shard_top1_pct": 99.0833,
+    "audit_top1_gap_pp": 0.0,
+    "bucket_b_n": 5208,
+    "bucket_b_cs_vs_shard_top1_pct": 99.232,
+    "bucket_b_rs_vs_shard_top1_pct": 94.6813,
+    "pop_weighted_cs_vs_shard_top1_pct": 99.0835,
+    "pop_weighted_rs_vs_shard_top1_pct": 99.079,
+    "pop_weighted_top1_gap_pp": 0.0045
+  },
+  "roles": {
+    "IRONCLAD": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 750960,
+      "zero_diff_pct": 99.93,
+      "scored_steps": 750960,
+      "unplayed_scored_tail_steps": 130,
+      "exact_sample_eq_steps": 750452,
+      "exact_sample_eq_scored_steps": 750452,
+      "exact_sample_eq_pct": 99.9324,
+      "perm_id_pct": 100.0,
+      "cb_cr_eq_pct": 100.0,
+      "cb_cs_sh_mismatch": 0,
+      "cb_record_guard_c": 0,
+      "cb_record_guard_r": 0,
+      "bucket_b_steps": 508,
+      "bucket_b_top1_pct_bf16": 94.2913,
+      "bucket_b_top1_pct_fp32": 96.6535,
+      "paired_top1_hits_bf16": 750931,
+      "paired_top1_misses_bf16": 29,
+      "paired_top1_pct_bf16": 99.9961,
+      "paired_mean_kl_bf16": 1.05e-05,
+      "paired_top1_hits_fp32": 750943,
+      "paired_top1_misses_fp32": 17,
+      "paired_top1_pct_fp32": 99.9977,
+      "paired_mean_kl_fp32": 1.05e-05,
+      "worst_case_top1_pct_bf16": 99.9788,
+      "worst_case_top1_pct_fp32": 99.9804,
+      "audit_eq": {
+        "steps": 1000,
+        "top1_pct_bf16": 100.0,
+        "max_ld_bf16": 0.0,
+        "mean_kl_bf16": 0.0,
+        "top1_pct_fp32": 100.0,
+        "max_ld_fp32": 4.155295233232437e-06,
+        "mean_kl_fp32": 0.0
+      },
+      "elapsed_s": 618.91
+    },
+    "SILENT": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 1000,
+      "steps": 1003273,
+      "zero_diff_pct": 99.87,
+      "scored_steps": 1003273,
+      "unplayed_scored_tail_steps": 562,
+      "exact_sample_eq_steps": 1001928,
+      "exact_sample_eq_scored_steps": 1001928,
+      "exact_sample_eq_pct": 99.8659,
+      "perm_id_pct": 100.0,
+      "cb_cr_eq_pct": 100.0,
+      "cb_cs_sh_mismatch": 0,
+      "cb_record_guard_c": 0,
+      "cb_record_guard_r": 0,
+      "bucket_b_steps": 1345,
+      "bucket_b_top1_pct_bf16": 94.4981,
+      "bucket_b_top1_pct_fp32": 95.539,
+      "paired_top1_hits_bf16": 1003199,
+      "paired_top1_misses_bf16": 74,
+      "paired_top1_pct_bf16": 99.9926,
+      "paired_mean_kl_bf16": 2.13e-05,
+      "paired_top1_hits_fp32": 1003213,
+      "paired_top1_misses_fp32": 60,
+      "paired_top1_pct_fp32": 99.994,
+      "paired_mean_kl_fp32": 2.11e-05,
+      "worst_case_top1_pct_bf16": 99.9366,
+      "worst_case_top1_pct_fp32": 99.938,
+      "audit_eq": {
+        "steps": 1000,
+        "top1_pct_bf16": 100.0,
+        "max_ld_bf16": 0.0,
+        "mean_kl_bf16": 0.0,
+        "top1_pct_fp32": 100.0,
+        "max_ld_fp32": 5.141894023008575e-06,
+        "mean_kl_fp32": 0.0
+      },
+      "elapsed_s": 842.58
+    },
+    "DEFECT": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 1000,
+      "steps": 908987,
+      "zero_diff_pct": 99.96,
+      "scored_steps": 908987,
+      "unplayed_scored_tail_steps": 0,
+      "exact_sample_eq_steps": 908588,
+      "exact_sample_eq_scored_steps": 908588,
+      "exact_sample_eq_pct": 99.9561,
+      "perm_id_pct": 100.0,
+      "cb_cr_eq_pct": 100.0,
+      "cb_cs_sh_mismatch": 0,
+      "cb_record_guard_c": 0,
+      "cb_record_guard_r": 0,
+      "bucket_b_steps": 399,
+      "bucket_b_top1_pct_bf16": 94.2356,
+      "bucket_b_top1_pct_fp32": 95.2381,
+      "paired_top1_hits_bf16": 908964,
+      "paired_top1_misses_bf16": 23,
+      "paired_top1_pct_bf16": 99.9975,
+      "paired_mean_kl_bf16": 5.1e-06,
+      "paired_top1_hits_fp32": 908968,
+      "paired_top1_misses_fp32": 19,
+      "paired_top1_pct_fp32": 99.9979,
+      "paired_mean_kl_fp32": 5.1e-06,
+      "worst_case_top1_pct_bf16": 99.9975,
+      "worst_case_top1_pct_fp32": 99.9979,
+      "audit_eq": {
+        "steps": 1000,
+        "top1_pct_bf16": 100.0,
+        "max_ld_bf16": 0.0,
+        "mean_kl_bf16": 0.0,
+        "top1_pct_fp32": 100.0,
+        "max_ld_fp32": 6.903301585481358e-06,
+        "mean_kl_fp32": 0.0
+      },
+      "elapsed_s": 796.38
+    },
+    "REGENT": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 919698,
+      "zero_diff_pct": 99.93,
+      "scored_steps": 919698,
+      "unplayed_scored_tail_steps": 298,
+      "exact_sample_eq_steps": 919023,
+      "exact_sample_eq_scored_steps": 919023,
+      "exact_sample_eq_pct": 99.9266,
+      "perm_id_pct": 100.0,
+      "cb_cr_eq_pct": 100.0,
+      "cb_cs_sh_mismatch": 0,
+      "cb_record_guard_c": 0,
+      "cb_record_guard_r": 0,
+      "bucket_b_steps": 675,
+      "bucket_b_top1_pct_bf16": 88.1481,
+      "bucket_b_top1_pct_fp32": 88.4444,
+      "paired_top1_hits_bf16": 919618,
+      "paired_top1_misses_bf16": 80,
+      "paired_top1_pct_bf16": 99.9913,
+      "paired_mean_kl_bf16": 1.44e-05,
+      "paired_top1_hits_fp32": 919620,
+      "paired_top1_misses_fp32": 78,
+      "paired_top1_pct_fp32": 99.9915,
+      "paired_mean_kl_fp32": 1.44e-05,
+      "worst_case_top1_pct_bf16": 99.9589,
+      "worst_case_top1_pct_fp32": 99.9591,
+      "audit_eq": {
+        "steps": 1000,
+        "top1_pct_bf16": 100.0,
+        "max_ld_bf16": 0.0,
+        "mean_kl_bf16": 0.0,
+        "top1_pct_fp32": 100.0,
+        "max_ld_fp32": 4.482269287287011e-06,
+        "mean_kl_fp32": 0.0
+      },
+      "elapsed_s": 842.69
+    },
+    "NECROBINDER": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 929054,
+      "zero_diff_pct": 99.87,
+      "scored_steps": 929054,
+      "unplayed_scored_tail_steps": 661,
+      "exact_sample_eq_steps": 927867,
+      "exact_sample_eq_scored_steps": 927867,
+      "exact_sample_eq_pct": 99.8722,
+      "perm_id_pct": 100.0,
+      "cb_cr_eq_pct": 100.0,
+      "cb_cs_sh_mismatch": 0,
+      "cb_record_guard_c": 0,
+      "cb_record_guard_r": 0,
+      "bucket_b_steps": 1187,
+      "bucket_b_top1_pct_bf16": 96.5459,
+      "bucket_b_top1_pct_fp32": 98.2308,
+      "paired_top1_hits_bf16": 929013,
+      "paired_top1_misses_bf16": 41,
+      "paired_top1_pct_bf16": 99.9956,
+      "paired_mean_kl_bf16": 2.63e-05,
+      "paired_top1_hits_fp32": 929033,
+      "paired_top1_misses_fp32": 21,
+      "paired_top1_pct_fp32": 99.9977,
+      "paired_mean_kl_fp32": 2.61e-05,
+      "worst_case_top1_pct_bf16": 99.9245,
+      "worst_case_top1_pct_fp32": 99.9266,
+      "audit_eq": {
+        "steps": 1000,
+        "top1_pct_bf16": 100.0,
+        "max_ld_bf16": 0.0,
+        "mean_kl_bf16": 0.0,
+        "top1_pct_fp32": 100.0,
+        "max_ld_fp32": 4.380941390991211e-06,
+        "mean_kl_fp32": 0.0
+      },
+      "elapsed_s": 815.24
+    },
+    "FOOL": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 756774,
+      "zero_diff_pct": 99.86,
+      "scored_steps": 756774,
+      "unplayed_scored_tail_steps": 84,
+      "exact_sample_eq_steps": 755680,
+      "exact_sample_eq_scored_steps": 755680,
+      "exact_sample_eq_pct": 99.8554,
+      "perm_id_pct": 100.0,
+      "cb_cr_eq_pct": 100.0,
+      "cb_cs_sh_mismatch": 0,
+      "cb_record_guard_c": 0,
+      "cb_record_guard_r": 0,
+      "bucket_b_steps": 1094,
+      "bucket_b_top1_pct_bf16": 97.2578,
+      "bucket_b_top1_pct_fp32": 97.7148,
+      "paired_top1_hits_bf16": 756744,
+      "paired_top1_misses_bf16": 30,
+      "paired_top1_pct_bf16": 99.996,
+      "paired_mean_kl_bf16": 1.55e-05,
+      "paired_top1_hits_fp32": 756749,
+      "paired_top1_misses_fp32": 25,
+      "paired_top1_pct_fp32": 99.9967,
+      "paired_mean_kl_fp32": 1.55e-05,
+      "worst_case_top1_pct_bf16": 99.9849,
+      "worst_case_top1_pct_fp32": 99.9856,
+      "audit_eq": {
+        "steps": 1000,
+        "top1_pct_bf16": 100.0,
+        "max_ld_bf16": 0.0,
+        "mean_kl_bf16": 0.0,
+        "top1_pct_fp32": 100.0,
+        "max_ld_fp32": 8.106231689453125e-06,
+        "mean_kl_fp32": 0.0
+      },
+      "elapsed_s": 683.83
+    }
+  },
+  "kind_summary": {
+    "BUNDLE": {
+      "scored_steps": 85,
+      "bucket_b_steps": 0,
+      "paired_top1_pct_bf16": 100.0,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 0.0
+    },
+    "CARD_REWARD": {
+      "scored_steps": 164915,
+      "bucket_b_steps": 14,
+      "paired_top1_pct_bf16": 100.0,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 0.0
+    },
+    "CARD_SELECT": {
+      "scored_steps": 431073,
+      "bucket_b_steps": 1213,
+      "paired_top1_pct_bf16": 99.9875,
+      "paired_top1_pct_fp32": 99.9893,
+      "mean_kl_bf16": 2.34e-05
+    },
+    "COMBAT": {
+      "scored_steps": 3640834,
+      "bucket_b_steps": 2735,
+      "paired_top1_pct_bf16": 99.9965,
+      "paired_top1_pct_fp32": 99.9978,
+      "mean_kl_bf16": 8.2e-06
+    },
+    "CRYSTAL": {
+      "scored_steps": 2652,
+      "bucket_b_steps": 0,
+      "paired_top1_pct_bf16": 100.0,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 0.0
+    },
+    "EVENT": {
+      "scored_steps": 123232,
+      "bucket_b_steps": 904,
+      "paired_top1_pct_bf16": 99.931,
+      "paired_top1_pct_fp32": 99.931,
+      "mean_kl_bf16": 0.000223
+    },
+    "MAP": {
+      "scored_steps": 266089,
+      "bucket_b_steps": 0,
+      "paired_top1_pct_bf16": 100.0,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 0.0
+    },
+    "REST": {
+      "scored_steps": 103196,
+      "bucket_b_steps": 87,
+      "paired_top1_pct_bf16": 99.9913,
+      "paired_top1_pct_fp32": 99.9913,
+      "mean_kl_bf16": 0.0001552
+    },
+    "REWARD": {
+      "scored_steps": 406569,
+      "bucket_b_steps": 0,
+      "paired_top1_pct_bf16": 100.0,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 0.0
+    },
+    "SHOP": {
+      "scored_steps": 73715,
+      "bucket_b_steps": 255,
+      "paired_top1_pct_bf16": 99.9986,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 1.3e-06
+    },
+    "TREASURE": {
+      "scored_steps": 56386,
+      "bucket_b_steps": 0,
+      "paired_top1_pct_bf16": 100.0,
+      "paired_top1_pct_fp32": 100.0,
+      "mean_kl_bf16": 0.0
+    }
+  },
+  "kl_diff_leaderboard": [
+    {
+      "key": "VARS.SHAPE",
+      "steps": 1123,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 43.5881,
+      "top1_misses_bf16": 101,
+      "top1_misses_fp32": 97,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8E7NEZRVHQQP",
+          "step": 570,
+          "floor": 46,
+          "kind": "EVENT",
+          "cs": [
+            62,
+            8
+          ],
+          "rs": [
+            60,
+            8
+          ]
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "49FUHEQKUY2N",
+          "step": 487,
+          "floor": 39,
+          "kind": "EVENT",
+          "cs": [
+            42,
+            8
+          ],
+          "rs": [
+            40,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.VAR_OFF",
+      "steps": 888,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 38.02392,
+      "top1_misses_bf16": 89,
+      "top1_misses_fp32": 90,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8E7NEZRVHQQP",
+          "step": 570,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 60,
+          "rs": -1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "49FUHEQKUY2N",
+          "step": 487,
+          "floor": 39,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 40,
+          "rs": -1
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.VAR_CNT",
+      "steps": 856,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 37.01995,
+      "top1_misses_bf16": 89,
+      "top1_misses_fp32": 90,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8E7NEZRVHQQP",
+          "step": 570,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 1,
+          "rs": 0
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "49FUHEQKUY2N",
+          "step": 487,
+          "floor": 39,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 1,
+          "rs": 0
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.HP_LOSS_MIN",
+      "steps": 224,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 20.32277,
+      "top1_misses_bf16": 28,
+      "top1_misses_fp32": 26,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.ORB_HP_LOSS_MIN",
+      "steps": 213,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 20.30772,
+      "top1_misses_bf16": 28,
+      "top1_misses_fp32": 26,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+      "steps": 219,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 20.26629,
+      "top1_misses_bf16": 28,
+      "top1_misses_fp32": 26,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.SUMMON_HP_LOSS_MIN",
+      "steps": 196,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 20.22709,
+      "top1_misses_bf16": 26,
+      "top1_misses_fp32": 25,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+      "steps": 993,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 14.22126,
+      "top1_misses_bf16": 62,
+      "top1_misses_fp32": 35,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 336,
+          "rs": 328
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 218,
+          "rs": 210
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.FLAGS",
+      "steps": 14,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 11.87247,
+      "top1_misses_bf16": 5,
+      "top1_misses_fp32": 4,
+      "examples": [
+        {
+          "role": "DEFECT",
+          "seed": "KV0PL4E8WTL3",
+          "step": 505,
+          "floor": 33,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 3,
+          "rs": 1
+        },
+        {
+          "role": "NECROBINDER",
+          "seed": "ZY7K1VM9V4B7",
+          "step": 776,
+          "floor": 33,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 11,
+          "rs": 9
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+      "steps": 1097,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 11.65927,
+      "top1_misses_bf16": 65,
+      "top1_misses_fp32": 36,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 8,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 117,
+          "rs": 125
+        }
+      ]
+    },
+    {
+      "key": "CALC_FOE.DMG_REACHABLE",
+      "steps": 1064,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 11.47373,
+      "top1_misses_bf16": 65,
+      "top1_misses_fp32": 36,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 8,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 117,
+          "rs": 125
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC5.HP_DMG_REACHABLE",
+      "steps": 1060,
+      "pct_steps": 0.02,
+      "sum_kl_bf16": 11.47316,
+      "top1_misses_bf16": 65,
+      "top1_misses_fp32": 36,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 8,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 117,
+          "rs": 125
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.FLAGS",
+      "steps": 67,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 9.27083,
+      "top1_misses_bf16": 18,
+      "top1_misses_fp32": 14,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 351,
+          "floor": 28,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 4,
+          "rs": 5
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 387,
+          "floor": 29,
+          "kind": "COMBAT",
+          "row": 4,
+          "cs": 4,
+          "rs": 5
+        }
+      ]
+    },
+    {
+      "key": "POT_CALC.HP_LOSS_MIN_WITH_POT",
+      "steps": 516,
+      "pct_steps": 0.01,
+      "sum_kl_bf16": 7.97415,
+      "top1_misses_bf16": 20,
+      "top1_misses_fp32": 20,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "Q4WW949AH31A",
+          "step": 59,
+          "floor": 6,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 12,
+          "rs": 8
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        }
+      ]
+    },
+    {
+      "key": "PUB_FOE_PASSIVE.FLAGS",
+      "steps": 67,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 7.42293,
+      "top1_misses_bf16": 17,
+      "top1_misses_fp32": 14,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 351,
+          "floor": 28,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 32
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 387,
+          "floor": 29,
+          "kind": "COMBAT",
+          "row": 4,
+          "cs": 0,
+          "rs": 32
+        }
+      ]
+    },
+    {
+      "key": "POT_CALC.FOE_KILLS_WITH_POT",
+      "steps": 47,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 7.41973,
+      "top1_misses_bf16": 13,
+      "top1_misses_fp32": 10,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 351,
+          "floor": 28,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 387,
+          "floor": 29,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 4,
+          "rs": 5
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC5.MAX_HITS_REACHABLE",
+      "steps": 217,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 7.37372,
+      "top1_misses_bf16": 21,
+      "top1_misses_fp32": 14,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 1,
+          "rs": 2
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 12,
+          "rs": 13
+        }
+      ]
+    },
+    {
+      "key": "CALC_FOE.FLAGS",
+      "steps": 51,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 7.348,
+      "top1_misses_bf16": 13,
+      "top1_misses_fp32": 10,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 351,
+          "floor": 28,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "Z75N5338ARGZ",
+          "step": 387,
+          "floor": 29,
+          "kind": "COMBAT",
+          "row": 4,
+          "cs": 0,
+          "rs": 1
+        }
+      ]
+    },
+    {
+      "key": "CARDS.SHAPE",
+      "steps": 153,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 6.69887,
+      "top1_misses_bf16": 10,
+      "top1_misses_fp32": 6,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "cs": [
+            25,
+            25
+          ],
+          "rs": [
+            24,
+            25
+          ]
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "cs": [
+            16,
+            25
+          ],
+          "rs": [
+            15,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.REF_CNT",
+      "steps": 71,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 6.45276,
+      "top1_misses_bf16": 4,
+      "top1_misses_fp32": 4,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 2,
+          "cs": 2,
+          "rs": 0
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "row": 1,
+          "cs": 3,
+          "rs": 2
+        }
+      ]
+    },
+    {
+      "key": "REFS.SHAPE",
+      "steps": 71,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 6.45276,
+      "top1_misses_bf16": 4,
+      "top1_misses_fp32": 4,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "cs": [
+            2,
+            6
+          ],
+          "rs": [
+            0,
+            6
+          ]
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "cs": [
+            7,
+            6
+          ],
+          "rs": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RELICS.VAR_OFF",
+      "steps": 243,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 6.33582,
+      "top1_misses_bf16": 12,
+      "top1_misses_fp32": 7,
+      "examples": [
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 14,
+          "rs": 13
+        },
+        {
+          "role": "SILENT",
+          "seed": "48DAE67Z7997",
+          "step": 725,
+          "floor": 38,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 31,
+          "rs": 30
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.BLOCK_REACHABLE",
+      "steps": 426,
+      "pct_steps": 0.01,
+      "sum_kl_bf16": 6.04577,
+      "top1_misses_bf16": 29,
+      "top1_misses_fp32": 23,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8H3WHHK3VDRE",
+          "step": 566,
+          "floor": 48,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 42,
+          "rs": 48
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "8H3WHHK3VDRE",
+          "step": 567,
+          "floor": 48,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 42,
+          "rs": 48
+        }
+      ]
+    },
+    {
+      "key": "POTIONS.VAR_OFF",
+      "steps": 191,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 5.45783,
+      "top1_misses_bf16": 8,
+      "top1_misses_fp32": 5,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 46,
+          "rs": 44
+        },
+        {
+          "role": "SILENT",
+          "seed": "48DAE67Z7997",
+          "step": 725,
+          "floor": 38,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 53,
+          "rs": 52
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.REF_OFF",
+      "steps": 51,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 4.80216,
+      "top1_misses_bf16": 4,
+      "top1_misses_fp32": 4,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 2,
+          "cs": 0,
+          "rs": -1
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "row": 2,
+          "cs": 5,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "POT_CALC.FLAGS",
+      "steps": 165,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 4.3608,
+      "top1_misses_bf16": 8,
+      "top1_misses_fp32": 7,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "MPQ9ZA5RBQWN",
+          "step": 284,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 33413,
+          "rs": 645
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MPQ9ZA5RBQWN",
+          "step": 285,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 33413,
+          "rs": 645
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.HP_LOSS_NOW_IF_FACE_FLIPPED",
+      "steps": 25,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 4.02043,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 3,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 21
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.HP_LOSS_NOW",
+      "steps": 18,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 4.02032,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 3,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 21
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.BACKSTAB_INCOMING_FLIPPED",
+      "steps": 25,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.96319,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 30
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 21
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.INCOMING",
+      "steps": 9,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.96301,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 30
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 21
+        }
+      ]
+    },
+    {
+      "key": "CALC_FOE.INCOMING_FROM",
+      "steps": 9,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.96301,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 30
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 21
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.BACKSTAB_INCOMING_NOW",
+      "steps": 9,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.96301,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 30
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 21
+        }
+      ]
+    },
+    {
+      "key": "SEATS.READY_TO_END_TURN",
+      "steps": 9,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.93023,
+      "top1_misses_bf16": 3,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 1,
+          "rs": 0
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "0C9EUFHK71X2",
+          "step": 428,
+          "floor": 33,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 1
+        }
+      ]
+    },
+    {
+      "key": "GLOBAL.COMBAT_SIDE",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "cs": 4,
+          "rs": 3
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "cs": 4,
+          "rs": 3
+        }
+      ]
+    },
+    {
+      "key": "GLOBAL.PLAYER_PHASE",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "cs": 2,
+          "rs": 5
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "cs": 2,
+          "rs": 5
+        }
+      ]
+    },
+    {
+      "key": "SEATS.ENERGY_SPENT_TURN",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "CREATURES.INTENT_OFF",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 1,
+          "cs": -1,
+          "rs": 0
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 1,
+          "cs": -1,
+          "rs": 0
+        }
+      ]
+    },
+    {
+      "key": "CREATURES.INTENT_CNT",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 1,
+          "cs": 0,
+          "rs": 1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "row": 1,
+          "cs": 0,
+          "rs": 1
+        }
+      ]
+    },
+    {
+      "key": "INTENTS.SHAPE",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "cs": [
+            0,
+            10
+          ],
+          "rs": [
+            1,
+            10
+          ]
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "cs": [
+            0,
+            10
+          ],
+          "rs": [
+            1,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "FORECAST.SHAPE",
+      "steps": 3,
+      "pct_steps": 0.0,
+      "sum_kl_bf16": 3.92509,
+      "top1_misses_bf16": 2,
+      "top1_misses_fp32": 2,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "cs": [
+            0,
+            17
+          ],
+          "rs": [
+            4,
+            17
+          ]
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MWQU6NA7N0Y1",
+          "step": 226,
+          "floor": 21,
+          "kind": "CARD_SELECT",
+          "cs": [
+            0,
+            17
+          ],
+          "rs": [
+            2,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "top1_flip_examples": [
+    {
+      "role": "NECROBINDER",
+      "seed": "ABPUAGAFVC6Q",
+      "step": 688,
+      "floor": 33,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(FRANTIC_ESCAPE@0)",
+      "rs_act_bf16": "PLAY_CARD(GRAVE_WARDEN@1)",
+      "rs_act_fp32": "PLAY_CARD(GRAVE_WARDEN@1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 5.624878,
+      "kl_fp32": 5.544302,
+      "ld_bf16": 5.9772,
+      "diffs": [
+        "CALC_TURN.FLAGS",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "ABPUAGAFVC6Q",
+      "step": 687,
+      "floor": 33,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(DEFY@2->THE_INSATIABLE#0)",
+      "rs_act_bf16": "PLAY_CARD(GRAVE_WARDEN@1)",
+      "rs_act_fp32": "PLAY_CARD(GRAVE_WARDEN@1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 4.543459,
+      "kl_fp32": 4.498307,
+      "ld_bf16": 6.2773,
+      "diffs": [
+        "CALC_TURN.FLAGS",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "ZJ81B6YSBASA",
+      "step": 627,
+      "floor": 42,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 3.747686,
+      "kl_fp32": 3.664543,
+      "ld_bf16": 4.3542,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "XH6LPT358ECG",
+      "step": 951,
+      "floor": 44,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 3.106365,
+      "kl_fp32": 3.085413,
+      "ld_bf16": 3.8333,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "MWQU6NA7N0Y1",
+      "step": 569,
+      "floor": 40,
+      "kind": "CARD_SELECT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(ACCELERANT+1@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(DEFLECT@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(DEFLECT@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 2.845274,
+      "kl_fp32": 2.840651,
+      "ld_bf16": 4.5997,
+      "diffs": [
+        "CALC_FOE.INCOMING_FROM",
+        "CALC_TURN.END_BLOCK",
+        "CALC_TURN.HP_LOSS_MIN",
+        "CALC_TURN.HP_LOSS_NOW",
+        "CALC_TURN.INCOMING",
+        "CREATURES.INTENT_CNT",
+        "CREATURES.INTENT_OFF",
+        "FOE_CALC6.BACKSTAB_INCOMING_FLIPPED",
+        "FOE_CALC6.BACKSTAB_INCOMING_NOW",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FORECAST.SHAPE",
+        "GLOBAL.COMBAT_SIDE"
+      ]
+    },
+    {
+      "role": "IRONCLAD",
+      "seed": "Z75N5338ARGZ",
+      "step": 351,
+      "floor": 28,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(DOMINATE@1->INFESTED_PRISM#0)",
+      "rs_act_bf16": "PLAY_CARD(SPITE@0->INFESTED_PRISM#0)",
+      "rs_act_fp32": "PLAY_CARD(SPITE@0->INFESTED_PRISM#0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 2.139,
+      "kl_fp32": 2.144243,
+      "ld_bf16": 3.8058,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "CALC_FOE.FLAGS",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC5.MAX_HITS_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+        "POT_CALC.FOE_KILLS_WITH_POT",
+        "PUB_FOE_PASSIVE.FLAGS"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "0E5AGBH6FX1W",
+      "step": 81,
+      "floor": 8,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:164:pos1)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:164:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:164:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.954371,
+      "kl_fp32": 1.978946,
+      "ld_bf16": 2.2617,
+      "diffs": [
+        "CARDS.SHAPE",
+        "OPTIONS.REF_CNT",
+        "OPTIONS.REF_OFF",
+        "POTIONS.VAR_OFF",
+        "REFS.SHAPE",
+        "RELICS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "B4ST6N67HC49",
+      "step": 543,
+      "floor": 39,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(SOVEREIGN_BLADE@3->SCROLL_OF_BITING#2)",
+      "rs_act_bf16": "PLAY_CARD(REFINE_BLADE@2)",
+      "rs_act_fp32": "PLAY_CARD(REFINE_BLADE@2)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.653106,
+      "kl_fp32": 1.609807,
+      "ld_bf16": 3.1736,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "CALC_FOE.FLAGS",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+        "POT_CALC.FOE_KILLS_WITH_POT",
+        "PUB_FOE_PASSIVE.FLAGS",
+        "VARS.SHOWN"
+      ]
+    },
+    {
+      "role": "IRONCLAD",
+      "seed": "Z75N5338ARGZ",
+      "step": 388,
+      "floor": 29,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(SPITE@0->TOUGH_EGG#1)",
+      "rs_act_bf16": "PLAY_CARD(STRIKE_IRONCLAD@1->OVICOPTER#4)",
+      "rs_act_fp32": "PLAY_CARD(STRIKE_IRONCLAD@1->OVICOPTER#4)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.47626,
+      "kl_fp32": 1.500809,
+      "ld_bf16": 3.2005,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "CALC_FOE.FLAGS",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC5.MAX_HITS_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+        "POT_CALC.FOE_KILLS_WITH_POT",
+        "PUB_FOE_PASSIVE.FLAGS"
+      ]
+    },
+    {
+      "role": "FOOL",
+      "seed": "A27MJED28WYC",
+      "step": 525,
+      "floor": 44,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.408427,
+      "kl_fp32": 1.395762,
+      "ld_bf16": 2.7292,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "FOOL",
+      "seed": "ARY1TL13EBE1",
+      "step": 639,
+      "floor": 39,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.348886,
+      "kl_fp32": 1.391587,
+      "ld_bf16": 2.2708,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "IRONCLAD",
+      "seed": "Z75N5338ARGZ",
+      "step": 387,
+      "floor": 29,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(DEFEND_IRONCLAD@3)",
+      "rs_act_bf16": "PLAY_CARD(STRIKE_IRONCLAD@1->OVICOPTER#4)",
+      "rs_act_fp32": "PLAY_CARD(STRIKE_IRONCLAD@1->OVICOPTER#4)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.041335,
+      "kl_fp32": 1.058714,
+      "ld_bf16": 3.1192,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "CALC_FOE.FLAGS",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC5.MAX_HITS_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+        "POT_CALC.FOE_KILLS_WITH_POT",
+        "PUB_FOE_PASSIVE.FLAGS"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "ARY1TL13EBE1",
+      "step": 427,
+      "floor": 39,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 1.010449,
+      "kl_fp32": 1.074508,
+      "ld_bf16": 4.4792,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "AEGB224JD09E",
+      "step": 720,
+      "floor": 48,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "END_TURN()",
+      "rs_act_bf16": "PLAY_CARD(SOVEREIGN_BLADE@3->TEST_SUBJECT#0)",
+      "rs_act_fp32": "PLAY_CARD(SOVEREIGN_BLADE@3->TEST_SUBJECT#0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.969767,
+      "kl_fp32": 0.972783,
+      "ld_bf16": 2.8208,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC5.MAX_HITS_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "3UU4SPC4630Q",
+      "step": 346,
+      "floor": 23,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:102:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:101:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:101:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.953051,
+      "kl_fp32": 0.968738,
+      "ld_bf16": 2.9313,
+      "diffs": [
+        "CARDS.SHAPE",
+        "OPTIONS.REF_CNT",
+        "OPTIONS.REF_OFF",
+        "REFS.SHAPE",
+        "RELICS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "ZY7K1VM9V4B7",
+      "step": 778,
+      "floor": 33,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(DEFEND_NECROBINDER@1)",
+      "rs_act_bf16": "PLAY_CARD(DEFEND_NECROBINDER@2)",
+      "rs_act_fp32": "PLAY_CARD(DEFEND_NECROBINDER@2)",
+      "top1_bf16": false,
+      "top1_fp32": true,
+      "kl_bf16": 0.827294,
+      "kl_fp32": 0.847844,
+      "ld_bf16": 3.1138,
+      "diffs": [
+        "CALC_TURN.FLAGS",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "89N9BMA9234P",
+      "step": 618,
+      "floor": 39,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:164:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:164:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:164:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.717334,
+      "kl_fp32": 0.694368,
+      "ld_bf16": 1.3021,
+      "diffs": [
+        "CARDS.SHAPE",
+        "OPTIONS.REF_CNT",
+        "OPTIONS.REF_OFF",
+        "POTIONS.VAR_OFF",
+        "REFS.SHAPE",
+        "RELICS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "3KTMK1KQVG1D",
+      "step": 454,
+      "floor": 24,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(DEFEND_SILENT@3)",
+      "rs_act_bf16": "PLAY_CARD(NOXIOUS_FUMES+1@2)",
+      "rs_act_fp32": "PLAY_CARD(NOXIOUS_FUMES+1@2)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.482925,
+      "kl_fp32": 0.461839,
+      "ld_bf16": 1.3588,
+      "diffs": [
+        "CALC_TURN.BLOCK_REACHABLE",
+        "CALC_TURN.HP_LOSS_MIN",
+        "POT_CALC.HP_LOSS_MIN_WITH_POT",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "3XWLUEA5FAT4",
+      "step": 624,
+      "floor": 30,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(ACROBATICS@0)",
+      "rs_act_bf16": "PLAY_CARD(DEFEND_SILENT+1@4)",
+      "rs_act_fp32": "PLAY_CARD(DEFEND_SILENT+1@4)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.45057,
+      "kl_fp32": 0.439458,
+      "ld_bf16": 1.2656,
+      "diffs": [
+        "CALC_TURN.BLOCK_REACHABLE"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "ZY7K1VM9V4B7",
+      "step": 777,
+      "floor": 33,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(STRIKE_NECROBINDER@1->THE_INSATIABLE#0)",
+      "rs_act_bf16": "PLAY_CARD(DEFEND_NECROBINDER@2)",
+      "rs_act_fp32": "PLAY_CARD(DEFEND_NECROBINDER@2)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.438613,
+      "kl_fp32": 0.427882,
+      "ld_bf16": 1.2781,
+      "diffs": [
+        "CALC_TURN.FLAGS",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "FOOL",
+      "seed": "J7B3OLF8II85",
+      "step": 471,
+      "floor": 37,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:164:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:164:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:164:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.427969,
+      "kl_fp32": 0.431003,
+      "ld_bf16": 1.737,
+      "diffs": [
+        "CARDS.SHAPE",
+        "OPTIONS.REF_CNT",
+        "OPTIONS.REF_OFF",
+        "POTIONS.VAR_OFF",
+        "REFS.SHAPE",
+        "RELICS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "FOOL",
+      "seed": "3ZL7FZP3PRCH",
+      "step": 384,
+      "floor": 31,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(STRIKE_FOOL@4->INFESTED_PRISM#0)",
+      "rs_act_bf16": "PLAY_CARD(WREST@5->INFESTED_PRISM#0)",
+      "rs_act_fp32": "PLAY_CARD(WREST@5->INFESTED_PRISM#0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.421459,
+      "kl_fp32": 0.414023,
+      "ld_bf16": 1.1055,
+      "diffs": [
+        "CALC_TURN.BLOCK_REACHABLE",
+        "CALC_TURN.HP_LOSS_MIN",
+        "POT_CALC.HP_LOSS_MIN_WITH_POT",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "RMG4QKYSPZVZ",
+      "step": 219,
+      "floor": 17,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(UNLEASH+1@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(BONE_SHARDS+1@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(BONE_SHARDS+1@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.367338,
+      "kl_fp32": 0.379188,
+      "ld_bf16": 1.1771,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "EZ9KHL00QARW",
+      "step": 862,
+      "floor": 49,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(CONVERGENCE+1@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(CLOAK_OF_STARS+1@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(CLOAK_OF_STARS+1@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.358292,
+      "kl_fp32": 0.365856,
+      "ld_bf16": 1.3401,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY",
+        "GLOBAL.PROMPT_SOURCE_CAT",
+        "GLOBAL.PROMPT_SOURCE_ID"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "KC0EJ5HN9ZDW",
+      "step": 613,
+      "floor": 36,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.325544,
+      "kl_fp32": 0.311366,
+      "ld_bf16": 1.6523,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "IRONCLAD",
+      "seed": "KBXSZTJPZAX9",
+      "step": 793,
+      "floor": 48,
+      "kind": "CARD_SELECT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(BULLY@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(STOKE+1@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(STOKE+1@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.284654,
+      "kl_fp32": 0.305531,
+      "ld_bf16": 0.9544,
+      "diffs": [
+        "CALC_FOE.INCOMING_FROM",
+        "CALC_TURN.END_BLOCK",
+        "CALC_TURN.HP_LOSS_MIN",
+        "CALC_TURN.HP_LOSS_NOW",
+        "CALC_TURN.INCOMING",
+        "CREATURES.INTENT_CNT",
+        "CREATURES.INTENT_OFF",
+        "FOE_CALC6.BACKSTAB_INCOMING_FLIPPED",
+        "FOE_CALC6.BACKSTAB_INCOMING_NOW",
+        "FORECAST.SHAPE",
+        "GLOBAL.COMBAT_SIDE",
+        "GLOBAL.PLAYER_PHASE"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "96MAVYJ10SFR",
+      "step": 507,
+      "floor": 29,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "END_TURN()",
+      "rs_act_bf16": "PLAY_CARD(SACRIFICE+1@0)",
+      "rs_act_fp32": "PLAY_CARD(SACRIFICE+1@0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.272265,
+      "kl_fp32": 0.298891,
+      "ld_bf16": 1.1964,
+      "diffs": [
+        "CALC_TURN.BLOCK_REACHABLE"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "3DBEQ4LF8Y93",
+      "step": 543,
+      "floor": 33,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(VENERATE@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(BEGONE+1@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(BEGONE+1@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.26937,
+      "kl_fp32": 0.26488,
+      "ld_bf16": 1.0854,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY",
+        "GLOBAL.PROMPT_SOURCE_CAT",
+        "GLOBAL.PROMPT_SOURCE_ID"
+      ]
+    },
+    {
+      "role": "IRONCLAD",
+      "seed": "0EY5RRVO825I",
+      "step": 308,
+      "floor": 24,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(STONE_ARMOR+1@4)",
+      "rs_act_bf16": "PLAY_CARD(SPITE+1@0->DECIMILLIPEDE_SEGMENT_MIDDLE#1)",
+      "rs_act_fp32": "PLAY_CARD(SPITE+1@0->DECIMILLIPEDE_SEGMENT_MIDDLE#1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.263429,
+      "kl_fp32": 0.268198,
+      "ld_bf16": 1.291,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC5.MAX_HITS_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "5EJMLBDYRQDV",
+      "step": 226,
+      "floor": 17,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(COLLISION_COURSE+1@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(DEFEND_REGENT@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(DEFEND_REGENT@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.211972,
+      "kl_fp32": 0.213175,
+      "ld_bf16": 1.0938,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY",
+        "GLOBAL.PROMPT_SOURCE_CAT",
+        "GLOBAL.PROMPT_SOURCE_ID"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "Y4R3HVPH3159",
+      "step": 986,
+      "floor": 48,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(GATHER_LIGHT+1@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(I_AM_INVINCIBLE@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(I_AM_INVINCIBLE@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.21108,
+      "kl_fp32": 0.220044,
+      "ld_bf16": 0.9918,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY",
+        "GLOBAL.PROMPT_SOURCE_CAT",
+        "GLOBAL.PROMPT_SOURCE_ID"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "HJTEL9E4V3LV",
+      "step": 530,
+      "floor": 38,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.201186,
+      "kl_fp32": 0.194375,
+      "ld_bf16": 1.2812,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "FOOL",
+      "seed": "04GMTCJDJXEV",
+      "step": 58,
+      "floor": 8,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "END_TURN()",
+      "rs_act_bf16": "USE_POTION(SHACKLING_POTION:0)",
+      "rs_act_fp32": "USE_POTION(SHACKLING_POTION:0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.190451,
+      "kl_fp32": 0.196558,
+      "ld_bf16": 0.625,
+      "diffs": [
+        "POT_CALC.HP_LOSS_MIN_WITH_POT"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "VC9ZPXTWA8IG",
+      "step": 568,
+      "floor": 38,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.18467,
+      "kl_fp32": 0.167336,
+      "ld_bf16": 0.6562,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "FP2QDR5YVSK5",
+      "step": 848,
+      "floor": 46,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "USE_POTION(ENERGY_POTION:1)",
+      "rs_act_bf16": "PLAY_CARD(GUIDING_STAR@2->SOUL_NEXUS#0)",
+      "rs_act_fp32": "PLAY_CARD(GUIDING_STAR@2->SOUL_NEXUS#0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.175904,
+      "kl_fp32": 0.181161,
+      "ld_bf16": 0.9148,
+      "diffs": [
+        "POT_CALC.FLAGS",
+        "POT_CALC.HP_LOSS_MIN_WITH_POT"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "83QU9ZD9PO20",
+      "step": 324,
+      "floor": 27,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(DEFEND_SILENT@4)",
+      "rs_act_bf16": "PLAY_CARD(ECHOING_SLASH@0)",
+      "rs_act_fp32": "PLAY_CARD(ECHOING_SLASH@0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.173774,
+      "kl_fp32": 0.178894,
+      "ld_bf16": 1.2607,
+      "diffs": [
+        "CALC_TURN.BLOCK_REACHABLE",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "AJX9K9Z51UPZ",
+      "step": 483,
+      "floor": 36,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.158761,
+      "kl_fp32": 0.151977,
+      "ld_bf16": 0.5859,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "IRONCLAD",
+      "seed": "JMQGVCL4DI5X",
+      "step": 367,
+      "floor": 38,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(STOKE@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(UPPERCUT+1@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(UPPERCUT+1@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.157821,
+      "kl_fp32": 0.160642,
+      "ld_bf16": 1.0208,
+      "diffs": [
+        "CARDS.KEYWORD_BITS"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "MTDU6880KEED",
+      "step": 375,
+      "floor": 25,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(SOVEREIGN_BLADE@0->TUNNELER#0)",
+      "rs_act_bf16": "PLAY_CARD(DEFEND_REGENT@1)",
+      "rs_act_fp32": "PLAY_CARD(DEFEND_REGENT@1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.148773,
+      "kl_fp32": 0.146943,
+      "ld_bf16": 1.1302,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "CALC_FOE.FLAGS",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.FLAGS",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+        "POT_CALC.FOE_KILLS_WITH_POT",
+        "PUB_FOE_PASSIVE.FLAGS",
+        "VARS.SHOWN"
+      ]
+    },
+    {
+      "role": "REGENT",
+      "seed": "15WWDFWM18Z1",
+      "step": 920,
+      "floor": 49,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(CONVERGENCE@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(SOVEREIGN_BLADE@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(SOVEREIGN_BLADE@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.145085,
+      "kl_fp32": 0.146097,
+      "ld_bf16": 1.1217,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY",
+        "GLOBAL.PROMPT_SOURCE_CAT",
+        "GLOBAL.PROMPT_SOURCE_ID"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "5Z9PK9YN2EVX",
+      "step": 724,
+      "floor": 47,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:7:pos0)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.13302,
+      "kl_fp32": 0.133469,
+      "ld_bf16": 0.6667,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "2FFXA5ARXWKH",
+      "step": 710,
+      "floor": 47,
+      "kind": "REST",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(REST_OPTION:3:pos2)",
+      "rs_act_bf16": "CHOOSE_OPTION(REST_OPTION:12:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(REST_OPTION:12:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.128711,
+      "kl_fp32": 0.130265,
+      "ld_bf16": 0.5521,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "DEFECT",
+      "seed": "FNY1NXW1KDXJ",
+      "step": 575,
+      "floor": 38,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.113924,
+      "kl_fp32": 0.11443,
+      "ld_bf16": 0.5938,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "YDSDT4Q25YE3",
+      "step": 514,
+      "floor": 33,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(REAP@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(DEFILE@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(DEFILE@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.109056,
+      "kl_fp32": 0.10299,
+      "ld_bf16": 0.6222,
+      "diffs": [
+        "CALC_FOE.DMG_REACHABLE",
+        "FOE_CALC5.HP_DMG_REACHABLE",
+        "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+        "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+        "POT_CALC.FLAGS",
+        "POT_CALC.FOE_KILLS_WITH_POT"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "TRN02J8N5U7O",
+      "step": 611,
+      "floor": 37,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.106061,
+      "kl_fp32": 0.11185,
+      "ld_bf16": 0.4688,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "B2RGW4FFMJNA",
+      "step": 1102,
+      "floor": 48,
+      "kind": "CARD_SELECT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "SELECT_CARD(BODYGUARD+1@CHOICE:-1)",
+      "rs_act_bf16": "SELECT_CARD(MAD_SCIENCE@CHOICE:-1)",
+      "rs_act_fp32": "SELECT_CARD(MAD_SCIENCE@CHOICE:-1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.104364,
+      "kl_fp32": 0.098024,
+      "ld_bf16": 0.679,
+      "diffs": [
+        "GLOBAL.PROMPT_KEY"
+      ]
+    },
+    {
+      "role": "SILENT",
+      "seed": "GGHJRN2NP0PR",
+      "step": 361,
+      "floor": 27,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(STRIKE_SILENT@4->INFESTED_PRISM#0)",
+      "rs_act_bf16": "USE_POTION(SPEED_POTION:1)",
+      "rs_act_fp32": "USE_POTION(SPEED_POTION:1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.102682,
+      "kl_fp32": 0.102187,
+      "ld_bf16": 0.6338,
+      "diffs": [
+        "CALC_TURN.BLOCK_REACHABLE",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "ZY7K1VM9V4B7",
+      "step": 776,
+      "floor": 33,
+      "kind": "COMBAT",
+      "diff_field": "raw",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "PLAY_CARD(FRANTIC_ESCAPE@0)",
+      "rs_act_bf16": "PLAY_CARD(DEFEND_NECROBINDER@4)",
+      "rs_act_fp32": "PLAY_CARD(DEFEND_NECROBINDER@4)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.102217,
+      "kl_fp32": 0.101115,
+      "ld_bf16": 0.6497,
+      "diffs": [
+        "CALC_TURN.FLAGS",
+        "CALC_TURN.HP_LOSS_MIN",
+        "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+        "TURN_CALC6.ORB_HP_LOSS_MIN",
+        "TURN_CALC6.SUMMON_HP_LOSS_MIN"
+      ]
+    },
+    {
+      "role": "DEFECT",
+      "seed": "HJTEL9E4V3LV",
+      "step": 477,
+      "floor": 38,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.093113,
+      "kl_fp32": 0.095603,
+      "ld_bf16": 0.5568,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    },
+    {
+      "role": "DEFECT",
+      "seed": "32TLL43M7ZTY",
+      "step": 570,
+      "floor": 39,
+      "kind": "EVENT",
+      "diff_field": "counts",
+      "cb_cr_eq": true,
+      "perm_id": true,
+      "cs_act": "CHOOSE_OPTION(EVENT_OPTION:187:pos0)",
+      "rs_act_bf16": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "rs_act_fp32": "CHOOSE_OPTION(EVENT_OPTION:188:pos1)",
+      "top1_bf16": false,
+      "top1_fp32": false,
+      "kl_bf16": 0.09277,
+      "kl_fp32": 0.098472,
+      "ld_bf16": 0.4375,
+      "diffs": [
+        "OPTIONS.VAR_CNT",
+        "OPTIONS.VAR_OFF",
+        "VARS.SHAPE"
+      ]
+    }
+  ],
+  "divergent_seeds": {
+    "IRONCLAD": [
+      "SW68Z6FM7WFN"
+    ],
+    "REGENT": [
+      "EU9W076Y2P1K"
+    ],
+    "NECROBINDER": [
+      "0NTEEB4HJVX5"
+    ],
+    "FOOL": [
+      "L99SSP6FT8W2"
+    ]
+  },
+  "divergence_clusters": [
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "IRONCLAD",
+      "kind": "COMBAT",
+      "encounter": "SPECTRAL_KNIGHT",
+      "prev_action": "END_TURN()",
+      "count": 1
+    },
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "REGENT",
+      "kind": "CARD_SELECT",
+      "encounter": "SPECTRAL_KNIGHT,MAGI_KNIGHT",
+      "prev_action": "SELECT_CARD(DEFEND_REGENT@CHOICE:3)",
+      "count": 1
+    },
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "NECROBINDER",
+      "kind": "COMBAT",
+      "encounter": "FOSSIL_STALKER",
+      "prev_action": "END_TURN()",
+      "count": 1
+    },
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "FOOL",
+      "kind": "COMBAT",
+      "encounter": "TORCH_HEAD_AMALGAM,QUEEN",
+      "prev_action": "SELECT_CARD(MOTIF+1@CHOICE:-1)",
+      "count": 1
+    }
+  ],
+  "divergences": [
+    {
+      "role": "IRONCLAD",
+      "seed": "SW68Z6FM7WFN",
+      "step": 523,
+      "floor": 42,
+      "kind": "COMBAT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 2,
+      "encounter": "SPECTRAL_KNIGHT",
+      "prev_action": "END_TURN()",
+      "details": {
+        "hand": [
+          [
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "INFERNAL_BLADE",
+              1
+            ],
+            [
+              "DEFEND_IRONCLAD",
+              0
+            ],
+            [
+              "RAGE",
+              0
+            ],
+            [
+              "ANGER",
+              0
+            ],
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "EXPECT_A_FIGHT",
+              0
+            ]
+          ],
+          [
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "INFERNAL_BLADE",
+              1
+            ],
+            [
+              "DEFEND_IRONCLAD",
+              0
+            ],
+            [
+              "RAGE",
+              0
+            ],
+            [
+              "ANGER",
+              0
+            ],
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "EXPECT_A_FIGHT",
+              0
+            ],
+            [
+              "IRON_WAVE",
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "role": "REGENT",
+      "seed": "EU9W076Y2P1K",
+      "step": 618,
+      "floor": 42,
+      "kind": "CARD_SELECT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 2,
+      "encounter": "SPECTRAL_KNIGHT,MAGI_KNIGHT",
+      "prev_action": "SELECT_CARD(DEFEND_REGENT@CHOICE:3)",
+      "details": {
+        "hand": [
+          [
+            [
+              "CRUSH_UNDER",
+              0
+            ],
+            [
+              "CONVERGENCE",
+              0
+            ],
+            [
+              "KINGLY_KICK",
+              0
+            ],
+            [
+              "STRIKE_REGENT",
+              0
+            ],
+            [
+              "STRIKE_REGENT",
+              0
+            ]
+          ],
+          [
+            [
+              "CRUSH_UNDER",
+              0
+            ],
+            [
+              "CONVERGENCE",
+              0
+            ],
+            [
+              "KINGLY_KICK",
+              0
+            ],
+            [
+              "STRIKE_REGENT",
+              0
+            ],
+            [
+              "BEGONE",
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "0NTEEB4HJVX5",
+      "step": 68,
+      "floor": 8,
+      "kind": "COMBAT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 0,
+      "encounter": "FOSSIL_STALKER",
+      "prev_action": "END_TURN()",
+      "details": {
+        "enemies": [
+          [
+            [
+              "OSTY",
+              1,
+              1,
+              0
+            ],
+            [
+              "WUPPY",
+              2,
+              30,
+              0
+            ],
+            [
+              "FOSSIL_STALKER",
+              14,
+              55,
+              0
+            ]
+          ],
+          [
+            [
+              "OSTY",
+              1,
+              1,
+              0
+            ],
+            [
+              "WUPPY",
+              8,
+              30,
+              0
+            ],
+            [
+              "FOSSIL_STALKER",
+              14,
+              55,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "role": "FOOL",
+      "seed": "L99SSP6FT8W2",
+      "step": 834,
+      "floor": 49,
+      "kind": "COMBAT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 2,
+      "encounter": "TORCH_HEAD_AMALGAM,QUEEN",
+      "prev_action": "SELECT_CARD(MOTIF+1@CHOICE:-1)",
+      "details": {
+        "hand": [
+          [
+            [
+              "RUMMAGE",
+              0
+            ],
+            [
+              "ETERNAL_ARMOR",
+              1
+            ],
+            [
+              "KI_CHANT",
+              1
+            ],
+            [
+              "WAH_HAMMER",
+              0
+            ],
+            [
+              "KI_WHIP",
+              0
+            ],
+            [
+              "DEFEND_FOOL",
+              0
+            ],
+            [
+              "ASCENDERS_BANE",
+              0
+            ],
+            [
+              "DEEP_STRETCH",
+              1
+            ]
+          ],
+          [
+            [
+              "RUMMAGE",
+              0
+            ],
+            [
+              "ETERNAL_ARMOR",
+              1
+            ],
+            [
+              "KI_CHANT",
+              1
+            ],
+            [
+              "WAH_HAMMER",
+              0
+            ],
+            [
+              "KI_WHIP",
+              0
+            ],
+            [
+              "DEFEND_FOOL",
+              0
+            ],
+            [
+              "ASCENDERS_BANE",
+              0
+            ],
+            [
+              "DEEP_STRETCH",
+              1
+            ],
+            [
+              "KI_REST",
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

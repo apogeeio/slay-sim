@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图 2. 实时对齐爬坡轨迹与头部差异清零</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ef-fg: var(--foreground, var(--ink, #202124));
+  --ef-fg-2: var(--foreground, var(--ink-2, #3C4043));
+  --ef-muted: var(--muted-foreground, var(--ink-3, #5F6368));
+  --ef-border: var(--border, var(--rule, #DADCE0));
+  --ef-rule-soft: var(--border, rgba(128, 128, 128, 0.22));
+  --ef-surface-subtle: var(--muted, var(--paper-2, #F8F9FA));
+  --ef-halo: var(--background, var(--paper, #FFFFFF));
+
+  --ef-teal: #00897B;
+  --ef-blue: #1A73E8;
+  --ef-amber: #E37400;
+  --ef-red: var(--destructive, #D93025);
+  --ef-track: rgba(128, 128, 128, 0.22);
+
+  --c-DEFECT: #1A73E8;
+  --c-SILENT: #1E8E3E;
+  --c-REGENT: #EA580C;
+  --c-IRONCLAD: #D93025;
+  --c-NECROBINDER: #8E24AA;
+  --c-FOOL: #C99700;
+
+  --ef-sans: var(--font-sans, 'Hanken Grotesk', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif);
+  --ef-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ef-rule-soft: rgba(255, 255, 255, 0.14);
+    --ef-teal: #2DD4BF;
+    --ef-blue: #8AB4F8;
+    --ef-amber: #FB923C;
+    --ef-red: #F87171;
+    --ef-track: rgba(255, 255, 255, 0.16);
+    --ef-halo: var(--background, var(--paper, #181A1C));
+
+    --c-DEFECT: #60A5FA;
+    --c-SILENT: #4ADE80;
+    --c-REGENT: #FB923C;
+    --c-IRONCLAD: #F87171;
+    --c-NECROBINDER: #C084FC;
+    --c-FOOL: #FACC15;
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --ef-teal: #00897B;
+  --ef-blue: #1A73E8;
+  --ef-amber: #E37400;
+  --ef-red: #D93025;
+  --ef-track: rgba(128, 128, 128, 0.22);
+  --ef-halo: var(--paper, #FFFFFF);
+}
+
+html[data-theme="dark"],
+body.quarto-dark {
+  color-scheme: dark;
+  --ef-rule-soft: rgba(255, 255, 255, 0.14);
+  --ef-teal: #2DD4BF;
+  --ef-blue: #8AB4F8;
+  --ef-amber: #FB923C;
+  --ef-red: #F87171;
+  --ef-track: rgba(255, 255, 255, 0.16);
+  --ef-halo: var(--paper, #181A1C);
+  --c-DEFECT: #60A5FA;
+  --c-SILENT: #4ADE80;
+  --c-REGENT: #FB923C;
+  --c-IRONCLAD: #F87171;
+  --c-NECROBINDER: #C084FC;
+  --c-FOOL: #FACC15;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* T3 html_render rule: no background, border, outer padding, vh, or height: 100% on html/body */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ef-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ef-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+figure.ef-figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ef-title {
+  margin: 0 0 10px;
+  font-family: var(--ef-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ef-fg);
+}
+
+.ef-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ef-fg);
+}
+
+.ef-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ef-legend code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+
+.ef-legend-line {
+  width: 18px;
+  height: 2.5px;
+}
+
+.ef-legend-dash {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--ef-blue);
+}
+
+.ef-legend-circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ef-legend-hollow {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.8px solid var(--ef-muted);
+  background: var(--ef-halo);
+}
+
+.ef-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--ef-sans);
+}
+
+.ef-svg text {
+  font-family: var(--ef-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-svg .mono {
+  font-family: var(--ef-mono);
+}
+
+.ef-panel-gap {
+  margin-top: 14px;
+}
+
+.ef-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--ef-border);
+  border-bottom: 1px solid var(--ef-rule-soft);
+}
+
+.ef-kpi-item dt {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ef-muted);
+}
+
+.ef-kpi-item dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ef-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ef-kpi-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .ef-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ef-bar-block {
+  margin: 10px 0 4px;
+}
+
+.ef-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-bar-head strong {
+  color: var(--ef-fg);
+  font-weight: 600;
+}
+
+.ef-bar {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.ef-bar-teal { background: var(--ef-teal); }
+.ef-bar-amber { background: var(--ef-amber); }
+.ef-bar-red { background: var(--ef-red); }
+
+.ef-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  vertical-align: -1px;
+  margin: 0 4px 0 10px;
+}
+
+.ef-swatch:first-child {
+  margin-left: 0;
+}
+
+.ef-bar-caption {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-footer {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--ef-border);
+}
+
+.ef-figcaption {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ef-muted);
+}
+
+.ef-figcaption code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+
+.ef-more {
+  margin-top: 6px;
+}
+
+.ef-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  padding: 2px 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ef-muted);
+  user-select: none;
+}
+
+.ef-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ef-more summary::before {
+  content: "▸";
+  font-size: 10.5px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.ef-more[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.ef-more summary:hover {
+  color: var(--ef-fg);
+}
+
+.ef-more-body {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-left: 11px;
+  border-left: 2px solid var(--ef-rule-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ef-muted);
+}
+
+.ef-more-body p {
+  margin: 0;
+}
+
+.ef-more-body strong {
+  color: var(--ef-fg);
+  font-weight: 600;
+}
+
+.ef-more-body code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+</style>
+</head>
+<body>
+<figure class="ef-figure">
+  <h4 class="ef-title">图 2. 实时对齐爬坡轨迹与头部差异清零</h4>
+  <div class="ef-legend">
+    <span class="ef-legend-item"><span class="ef-legend-line" style="background:var(--ef-blue);"></span><span>Zero-Div 零偏离局率</span></span>
+    <span class="ef-legend-item"><span class="ef-legend-line" style="background:var(--ef-teal);"></span><span>0-Diff 率 / Stage 2 修复后</span></span>
+    <span class="ef-legend-item"><span class="ef-legend-circle" style="background:var(--ef-red);"></span><span>基线动作翻转</span></span>
+  </div>
+  <svg class="ef-svg" viewBox="0 0 712 246" role="img" aria-label="实时对齐爬坡轨迹图"><text x="44" y="18" font-size="12" font-weight="600" fill="var(--ef-fg)">阶段一致率 (%)</text><line x1="44.0" x2="602.0" y1="200.0" y2="200.0" stroke="var(--ef-border)" stroke-width="1"/><text x="36.0" y="203.5" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">0</text><line x1="44.0" x2="602.0" y1="163.5" y2="163.5" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="36.0" y="167.0" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">25</text><line x1="44.0" x2="602.0" y1="127.0" y2="127.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="36.0" y="130.5" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">50</text><line x1="44.0" x2="602.0" y1="90.5" y2="90.5" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="36.0" y="94.0" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">75</text><line x1="44.0" x2="602.0" y1="54.0" y2="54.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="36.0" y="57.5" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">100</text><line x1="44.0" x2="602.0" y1="54.1" y2="54.1" stroke="var(--ef-teal)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/><line x1="44.0" x2="44.0" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="44.0" y="215.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)">12/11</text><text x="44.0" y="226.0" text-anchor="middle" font-size="9" fill="var(--ef-muted)">16:00</text><line x1="113.8" x2="113.8" y1="54.0" y2="200.0" stroke="var(--ef-rule-soft)" stroke-width="1" stroke-dasharray="3,3"/><line x1="113.8" x2="113.8" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="113.8" y="215.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ef-fg-2)">12/12</text><text x="113.8" y="226.0" text-anchor="middle" font-size="9" fill="var(--ef-muted)">00:00</text><line x1="183.5" x2="183.5" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="183.5" y="215.0" text-anchor="middle" font-size="9.5" fill="var(--ef-muted)">08:00</text><line x1="253.2" x2="253.2" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="253.2" y="215.0" text-anchor="middle" font-size="9.5" fill="var(--ef-muted)">16:00</text><line x1="323.0" x2="323.0" y1="54.0" y2="200.0" stroke="var(--ef-rule-soft)" stroke-width="1" stroke-dasharray="3,3"/><line x1="323.0" x2="323.0" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="323.0" y="215.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ef-fg-2)">12/13</text><text x="323.0" y="226.0" text-anchor="middle" font-size="9" fill="var(--ef-muted)">00:00</text><line x1="392.8" x2="392.8" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="392.8" y="215.0" text-anchor="middle" font-size="9.5" fill="var(--ef-muted)">08:00</text><line x1="462.5" x2="462.5" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="462.5" y="215.0" text-anchor="middle" font-size="9.5" fill="var(--ef-muted)">16:00</text><line x1="532.2" x2="532.2" y1="54.0" y2="200.0" stroke="var(--ef-rule-soft)" stroke-width="1" stroke-dasharray="3,3"/><line x1="532.2" x2="532.2" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="532.2" y="215.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ef-fg-2)">12/14</text><text x="532.2" y="226.0" text-anchor="middle" font-size="9" fill="var(--ef-muted)">00:00</text><line x1="602.0" x2="602.0" y1="200.0" y2="204.0" stroke="var(--ef-border)" stroke-width="1"/><text x="602.0" y="215.0" text-anchor="middle" font-size="9.5" fill="var(--ef-muted)">08:00</text><text x="323.0" y="240.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">推进时间 (UTC+8)</text><line x1="45.2" x2="98.6" y1="45" y2="45" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="45.2" x2="45.2" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="98.6" x2="98.6" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><text x="71.9" y="38.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">12局锁步</text><line x1="269.9" x2="302.7" y1="45" y2="45" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="269.9" x2="269.9" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="302.7" x2="302.7" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><text x="286.3" y="38.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">s12</text><line x1="428.2" x2="489.9" y1="45" y2="45" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="428.2" x2="428.2" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="489.9" x2="489.9" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><text x="459.1" y="38.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">s96</text><line x1="490.5" x2="511.1" y1="45" y2="45" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="490.5" x2="490.5" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="511.1" x2="511.1" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="500.8" x2="500.8" y1="28" y2="45" stroke="var(--ef-border)" stroke-width="1" stroke-dasharray="2,2"/><text x="500.8" y="25.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">s256</text><line x1="514.2" x2="535.3" y1="45" y2="45" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="514.2" x2="514.2" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="535.3" x2="535.3" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><text x="524.8" y="38.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">s1000</text><line x1="545.2" x2="594.5" y1="45" y2="45" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="545.2" x2="545.2" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><line x1="594.5" x2="594.5" y1="45" y2="48" stroke="var(--ef-border)" stroke-width="1.2"/><text x="569.8" y="38.0" text-anchor="middle" font-size="10" font-weight="500" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">s6000</text><path d="M45.2,200.0 L49.9,200.0 L52.0,200.0 L55.1,200.0 L59.7,187.8 L64.4,127.0 L73.6,54.0 L83.8,54.0 L98.6,54.0 L253.8,54.0 L269.9,59.4 L271.9,54.0 L275.9,54.0 L279.0,54.0 L282.1,54.0 L288.4,54.0 L290.1,54.0 L291.7,54.0 L295.4,54.0 L297.8,54.0 L302.7,54.0 L428.0,54.0 L428.2,54.0 L432.7,54.0 L440.2,54.0 L448.0,54.0 L450.1,54.0 L450.8,54.0 L452.6,54.0 L459.2,54.0 L487.3,54.0 L489.9,54.0 L490.5,56.8 L493.5,56.8 L498.5,55.1 L503.7,54.6 L507.6,54.6 L509.8,54.6 L511.1,54.6 L514.2,55.3 L523.2,198.7 L525.9,54.1 L535.3,54.1 L545.2,55.1 L568.9,54.0 L578.9,54.1 L583.8,54.0 L594.5,54.1" fill="none" stroke="var(--ef-blue)" stroke-width="2.0" stroke-linejoin="round"/><path d="M45.2,189.9 L52.0,165.3 L55.1,174.1 L59.7,175.6 L64.4,179.1 L73.6,178.2 L83.8,178.2 L98.6,169.4 L253.8,158.3 L269.9,170.6 L271.9,167.6 L275.9,166.3 L279.0,150.6 L282.1,145.1 L288.4,135.2 L290.1,104.1 L291.7,94.4 L295.4,87.8 L297.8,73.7 L302.7,65.3 L428.0,54.4 L428.2,74.9 L432.7,60.6 L440.2,59.3 L448.0,60.5 L450.1,70.1 L450.8,55.5 L452.6,55.0 L459.2,54.3 L487.3,54.7 L489.9,54.1 L490.5,65.1 L493.5,56.1 L498.5,54.5 L503.7,54.3 L507.6,54.3 L509.8,55.0 L511.1,54.1 L514.2,54.4 L523.2,54.5 L525.9,54.5 L535.3,54.1 L545.2,54.9 L568.9,54.1 L578.9,54.2 L583.8,54.1 L594.5,54.1" fill="none" stroke="var(--ef-teal)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="45.2" cy="200.0" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="49.9" cy="200.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="52.0" cy="200.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="55.1" cy="200.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="59.7" cy="187.8" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="64.4" cy="127.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="73.6" cy="54.0" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="83.8" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="98.6" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="253.8" cy="54.0" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="269.9" cy="59.4" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="271.9" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="275.9" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="279.0" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="282.1" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="288.4" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="290.1" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="291.7" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="295.4" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="297.8" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="302.7" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="428.0" cy="54.0" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="428.2" cy="54.0" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="432.7" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="440.2" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="448.0" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="450.1" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="450.8" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="452.6" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="459.2" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="487.3" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="489.9" cy="54.0" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="490.5" cy="56.8" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="493.5" cy="56.8" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="498.5" cy="55.1" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="503.7" cy="54.6" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="507.6" cy="54.6" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="509.8" cy="54.6" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="511.1" cy="54.6" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="514.2" cy="55.3" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="523.2" cy="198.7" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="525.9" cy="54.1" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="535.3" cy="54.1" r="2.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="545.2" cy="55.1" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="568.9" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="578.9" cy="54.1" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="583.8" cy="54.0" r="1.7" fill="var(--ef-blue)" opacity="0.65"/><circle cx="594.5" cy="54.1" r="3.8" fill="var(--ef-blue)" opacity="1.0"/><circle cx="45.2" cy="189.9" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="52.0" cy="165.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="55.1" cy="174.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="59.7" cy="175.6" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="64.4" cy="179.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="73.6" cy="178.2" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="83.8" cy="178.2" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="98.6" cy="169.4" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="253.8" cy="158.3" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="269.9" cy="170.6" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="271.9" cy="167.6" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="275.9" cy="166.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="279.0" cy="150.6" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="282.1" cy="145.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="288.4" cy="135.2" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="290.1" cy="104.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="291.7" cy="94.4" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="295.4" cy="87.8" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="297.8" cy="73.7" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="302.7" cy="65.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="428.0" cy="54.4" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="428.2" cy="74.9" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="432.7" cy="60.6" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="440.2" cy="59.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="448.0" cy="60.5" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="450.1" cy="70.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="450.8" cy="55.5" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="452.6" cy="55.0" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="459.2" cy="54.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="487.3" cy="54.7" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="489.9" cy="54.1" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="490.5" cy="65.1" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="493.5" cy="56.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="498.5" cy="54.5" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="503.7" cy="54.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="507.6" cy="54.3" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="509.8" cy="55.0" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="511.1" cy="54.1" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="514.2" cy="54.4" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="523.2" cy="54.5" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="525.9" cy="54.5" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="535.3" cy="54.1" r="2.8" fill="var(--ef-teal)" opacity="1.0"/><circle cx="545.2" cy="54.9" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="568.9" cy="54.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="578.9" cy="54.2" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="583.8" cy="54.1" r="1.7" fill="var(--ef-teal)" opacity="0.65"/><circle cx="594.5" cy="54.1" r="3.8" fill="var(--ef-teal)" opacity="1.0"/><line x1="596.5" x2="609.0" y1="54.1" y2="49.1" stroke="var(--ef-blue)" stroke-width="1"/><line x1="596.5" x2="609.0" y1="54.1" y2="64.1" stroke="var(--ef-teal)" stroke-width="1"/><text x="612.0" y="52.1" font-size="11" font-weight="600" fill="var(--ef-blue)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">Zero-Div 99.93%</text><text x="612.0" y="68.1" font-size="11" font-weight="600" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">0-Diff 99.90%</text><text x="425.2" y="88.9" text-anchor="end" font-size="9.5" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">s96 85.7%</text><text x="490.5" y="79.1" text-anchor="middle" font-size="9.5" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">92.4%</text><text x="517.2" y="190.7" text-anchor="end" font-size="9.5" fill="var(--ef-blue)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">w2 回滚 0.9%</text></svg>
+  <svg class="ef-svg ef-panel-gap" viewBox="0 0 712 246" role="img" aria-label="头部字段动作翻转与KL清零对比"><text x="252" y="20" font-size="12" font-weight="600" fill="var(--ef-fg)">头部字段动作翻转数（s256_r1 → Stage 2）</text><text x="616" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--ef-muted)">翻转次</text><text x="706" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--ef-muted)">累积 KL</text><line x1="252.0" x2="252.0" y1="36.0" y2="220.0" stroke="var(--ef-border)" stroke-width="1"/><text x="252.0" y="234.0" text-anchor="middle" font-size="10" fill="var(--ef-muted)">0</text><line x1="337.6" x2="337.6" y1="36.0" y2="220.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="337.6" y="234.0" text-anchor="middle" font-size="10" fill="var(--ef-muted)">2,000</text><line x1="423.2" x2="423.2" y1="36.0" y2="220.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="423.2" y="234.0" text-anchor="middle" font-size="10" fill="var(--ef-muted)">4,000</text><line x1="508.8" x2="508.8" y1="36.0" y2="220.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="508.8" y="234.0" text-anchor="middle" font-size="10" fill="var(--ef-muted)">6,000</text><line x1="252.0" x2="526.0" y1="220.0" y2="220.0" stroke="var(--ef-border)" stroke-width="1"/><text x="242.0" y="58.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">VARS.SHOWN</text><line x1="252.0" x2="526.0" y1="54.6" y2="54.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="526.0" cy="54.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="54.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="58.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">6,402 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="58.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">1,211 → 0.27</text><text x="242.0" y="80.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">POWERS.APPLIER_ROW</text><line x1="252.0" x2="513.9" y1="76.6" y2="76.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="513.9" cy="76.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="76.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="80.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">6,120 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="80.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">1,093 → 0.00</text><text x="242.0" y="102.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">POT_CALC.FLAGS</text><line x1="252.0" x2="369.0" y1="98.6" y2="98.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="369.0" cy="98.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="98.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="102.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">2,734 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="102.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">537 → 0.00</text><text x="242.0" y="124.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">POT_CALC.AUX_AMT</text><line x1="252.0" x2="364.6" y1="120.6" y2="120.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="364.6" cy="120.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="120.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="124.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">2,632 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="124.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">459 → 0.00</text><text x="242.0" y="146.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">FOE_CALC6.DMG_TO_KNOCKOUT_GAP</text><line x1="252.0" x2="352.7" y1="142.6" y2="142.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="352.7" cy="142.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="142.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="146.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">2,352 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="146.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">599 → 0.02</text><text x="242.0" y="168.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">TURN_CALC6.FLAGS</text><line x1="252.0" x2="347.4" y1="164.6" y2="164.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="347.4" cy="164.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="164.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="168.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">2,228 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="168.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">405 → 0.00</text><text x="242.0" y="190.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">POWERS.POWER_ID</text><line x1="252.0" x2="343.4" y1="186.6" y2="186.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="343.4" cy="186.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="186.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="190.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">2,136 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="190.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">395 → 0.00</text><text x="242.0" y="212.1" text-anchor="end" class="mono" font-size="10.2" fill="var(--ef-fg-2)">FOE_CALC5.HP_DMG_REACHABLE</text><line x1="252.0" x2="341.6" y1="208.6" y2="208.6" stroke="var(--ef-border)" stroke-width="2.2"/><circle cx="341.6" cy="208.6" r="3.8" fill="var(--ef-red)"/><circle cx="252.0" cy="208.6" r="3.8" fill="var(--ef-teal)"/><text x="616" y="212.1" text-anchor="end" font-size="10.8" fill="var(--ef-fg-2)">2,093 → <tspan font-weight="700" fill="var(--ef-teal)">0</tspan></text><text x="706" y="212.1" text-anchor="end" font-size="10.8" fill="var(--ef-muted)">553 → 0.02</text></svg>
+  <div class="ef-footer">
+    <figcaption class="ef-figcaption">图 2. 真实推进时间轴下的对齐轨迹（上，<code>12/11 16:08 → 12/14 07:08 UTC+8</code>）与按动作翻转排序的头部差异字段清零对照（下）。上图中垂直虚线标示零点日界，顶部括号标示各轮阶梯样本窗口，水平虚线标示 <code>99.9%</code> 门禁；下图中红点为 <code>s256_r1</code> 基线翻转次数，青点为 Stage 2 验收后。</figcaption>
+    <details class="ef-more">
+      <summary>实时轨迹跨度、数据口径与全量 <code>s6000</code> 削减记录</summary>
+      <div class="ef-more-body">
+        <p><strong>时间跨度与记录数：</strong>上图按实际墙钟时间串联 <code>parity_timeline.jsonl</code> 与 <code>stage1_progress.jsonl</code> 共 <code>48</code> 次评测运行（<code>12/11 16:08 → 12/14 07:08 UTC+8</code>，历时 63 小时）；其中 <code>t1_wave1</code> 因 <code>CycleBan</code> 未启用导致 <code>0-Diff</code> 统计失真已从 <code>0-Diff</code> 曲线剔除，<code>12/13 22:58</code> 标注 <code>s1000 w2</code> 误回归（18 分钟后于 <code>23:16</code> 修复回升）。后续 Stage 2 全量验收于 <code>12/14 11:38</code> 完成，Stage 3 全量同步裁决于 <code>12/15 23:46</code> 收官。</p>
+        <p><strong>全量 <code>s6000</code> 观测削减：</strong><code>VARS.SHOWN</code> 由 <code>2,228,630</code> 步（43.00%）降至 <code>511</code> 步（0.01%）；<code>POWERS.APPLIER_ROW</code> 由 <code>1,745,872</code> 步（33.69%）降至 <code>403</code> 步（0.01%），总计 <code>5,268,746</code> 步 <code>ProtoErrs = 0</code>。</p>
+      </div>
+    </details>
+  </div>
+</figure>
+</body>
+</html>

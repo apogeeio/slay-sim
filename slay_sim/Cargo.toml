@@ -1,0 +1,24 @@
+[workspace]
+
+[package]
+name = "slay_sim"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Headless PyO3 + rayon Rust simulator bridge for Slay the Spire 2 (v0.114.0) with SpireNet protocol support"
+
+[lib]
+name = "slay_sim"
+crate-type = ["cdylib"]
+
+[dependencies]
+sts2-core = { git = "https://github.com/apogeeio/spire-mentor.git", rev = "0c59a2345092d684f35838882ecba05c2ecd9e9f" }
+sts2-content = { git = "https://github.com/apogeeio/spire-mentor.git", rev = "0c59a2345092d684f35838882ecba05c2ecd9e9f" }
+pyo3 = { version = "0.24", features = ["extension-module", "abi3-py311"] }
+rayon = "1.10"
+smallvec = { version = "1.13", features = ["const_generics", "union"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+opt-level = 3

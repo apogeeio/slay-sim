@@ -1,0 +1,27 @@
+THIRD-PARTY NOTICES AND ATTRIBUTION
+
+This project builds on and interfaces with the following MIT-licensed open-source projects:
+
+1. spire-mentor (https://github.com/tfriedel/spire-mentor)
+   Copyright (c) 2025-2026 Thomas Friedel
+   License: MIT
+   Used as the headless Rust game simulation core (`sts2-core`, `sts2-content`),
+   pinned to our v0.114.0 parity fork:
+   https://github.com/apogeeio/spire-mentor/tree/v0.114.0-parity (base commit bdaa111).
+
+2. SpireNet (https://github.com/YuuLuo/spirenet)
+   Copyright (c) 2026 YuuLuo
+   License: MIT
+   Used for the SpireHost stdio wire protocol schema, observation tokenizer/vocabulary
+   interface, and reference host calculation semantics mirrored in `scripts/rust_host.py`
+   and `scripts/rust_host_calc.py`.
+
+--------------------------------------------------------------------------------
+
+INTELLECTUAL PROPERTY DISCLAIMER
+
+"Slay the Spire" and "Slay the Spire 2" are trademarks and intellectual property
+of Mega Crit Games, LLC. This repository contains only clean-room bridge code,
+protocol adapters, and benchmark/parity telemetry for AI research. It does NOT
+contain or distribute any Slay the Spire 2 game binaries, DLLs, `.pck` archives,
+artwork, audio, or copyrighted localization files.

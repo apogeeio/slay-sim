@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图 4. 纯引擎多线程扩展与端到端闭环吞吐跃迁</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ef-fg: var(--foreground, var(--ink, #202124));
+  --ef-fg-2: var(--foreground, var(--ink-2, #3C4043));
+  --ef-muted: var(--muted-foreground, var(--ink-3, #5F6368));
+  --ef-border: var(--border, var(--rule, #DADCE0));
+  --ef-rule-soft: var(--border, rgba(128, 128, 128, 0.22));
+  --ef-surface-subtle: var(--muted, var(--paper-2, #F8F9FA));
+  --ef-halo: var(--background, var(--paper, #FFFFFF));
+
+  --ef-teal: #00897B;
+  --ef-blue: #1A73E8;
+  --ef-amber: #E37400;
+  --ef-red: var(--destructive, #D93025);
+  --ef-track: rgba(128, 128, 128, 0.22);
+
+  --c-DEFECT: #1A73E8;
+  --c-SILENT: #1E8E3E;
+  --c-REGENT: #EA580C;
+  --c-IRONCLAD: #D93025;
+  --c-NECROBINDER: #8E24AA;
+  --c-FOOL: #C99700;
+
+  --ef-sans: var(--font-sans, 'Hanken Grotesk', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif);
+  --ef-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ef-rule-soft: rgba(255, 255, 255, 0.14);
+    --ef-teal: #2DD4BF;
+    --ef-blue: #8AB4F8;
+    --ef-amber: #FB923C;
+    --ef-red: #F87171;
+    --ef-track: rgba(255, 255, 255, 0.16);
+    --ef-halo: var(--background, var(--paper, #181A1C));
+
+    --c-DEFECT: #60A5FA;
+    --c-SILENT: #4ADE80;
+    --c-REGENT: #FB923C;
+    --c-IRONCLAD: #F87171;
+    --c-NECROBINDER: #C084FC;
+    --c-FOOL: #FACC15;
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --ef-teal: #00897B;
+  --ef-blue: #1A73E8;
+  --ef-amber: #E37400;
+  --ef-red: #D93025;
+  --ef-track: rgba(128, 128, 128, 0.22);
+  --ef-halo: var(--paper, #FFFFFF);
+}
+
+html[data-theme="dark"],
+body.quarto-dark {
+  color-scheme: dark;
+  --ef-rule-soft: rgba(255, 255, 255, 0.14);
+  --ef-teal: #2DD4BF;
+  --ef-blue: #8AB4F8;
+  --ef-amber: #FB923C;
+  --ef-red: #F87171;
+  --ef-track: rgba(255, 255, 255, 0.16);
+  --ef-halo: var(--paper, #181A1C);
+  --c-DEFECT: #60A5FA;
+  --c-SILENT: #4ADE80;
+  --c-REGENT: #FB923C;
+  --c-IRONCLAD: #F87171;
+  --c-NECROBINDER: #C084FC;
+  --c-FOOL: #FACC15;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* T3 html_render rule: no background, border, outer padding, vh, or height: 100% on html/body */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ef-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ef-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+figure.ef-figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ef-title {
+  margin: 0 0 10px;
+  font-family: var(--ef-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ef-fg);
+}
+
+.ef-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ef-fg);
+}
+
+.ef-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ef-legend code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+
+.ef-legend-line {
+  width: 18px;
+  height: 2.5px;
+}
+
+.ef-legend-dash {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--ef-blue);
+}
+
+.ef-legend-circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ef-legend-hollow {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.8px solid var(--ef-muted);
+  background: var(--ef-halo);
+}
+
+.ef-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--ef-sans);
+}
+
+.ef-svg text {
+  font-family: var(--ef-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-svg .mono {
+  font-family: var(--ef-mono);
+}
+
+.ef-panel-gap {
+  margin-top: 14px;
+}
+
+.ef-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--ef-border);
+  border-bottom: 1px solid var(--ef-rule-soft);
+}
+
+.ef-kpi-item dt {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ef-muted);
+}
+
+.ef-kpi-item dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ef-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ef-kpi-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .ef-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ef-bar-block {
+  margin: 10px 0 4px;
+}
+
+.ef-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-bar-head strong {
+  color: var(--ef-fg);
+  font-weight: 600;
+}
+
+.ef-bar {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.ef-bar-teal { background: var(--ef-teal); }
+.ef-bar-amber { background: var(--ef-amber); }
+.ef-bar-red { background: var(--ef-red); }
+
+.ef-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  vertical-align: -1px;
+  margin: 0 4px 0 10px;
+}
+
+.ef-swatch:first-child {
+  margin-left: 0;
+}
+
+.ef-bar-caption {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-footer {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--ef-border);
+}
+
+.ef-figcaption {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ef-muted);
+}
+
+.ef-figcaption code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+
+.ef-more {
+  margin-top: 6px;
+}
+
+.ef-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  padding: 2px 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ef-muted);
+  user-select: none;
+}
+
+.ef-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ef-more summary::before {
+  content: "▸";
+  font-size: 10.5px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.ef-more[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.ef-more summary:hover {
+  color: var(--ef-fg);
+}
+
+.ef-more-body {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-left: 11px;
+  border-left: 2px solid var(--ef-rule-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ef-muted);
+}
+
+.ef-more-body p {
+  margin: 0;
+}
+
+.ef-more-body strong {
+  color: var(--ef-fg);
+  font-weight: 600;
+}
+
+.ef-more-body code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+</style>
+</head>
+<body>
+<figure class="ef-figure">
+  <h4 class="ef-title">图 4. 纯引擎多线程扩展与端到端闭环吞吐跃迁</h4>
+  <div class="ef-legend">
+    <span class="ef-legend-item"><span class="ef-legend-line" style="background:var(--ef-teal);"></span><span><code>VecSim</code> 纯状态推演</span></span>
+    <span class="ef-legend-item"><span class="ef-legend-circle" style="background:var(--ef-blue);border-radius:0;transform:rotate(45deg);width:8px;height:8px;"></span><span>8 线程开启全手牌 Afterstate</span></span>
+  </div>
+  <svg class="ef-svg" viewBox="0 0 712 226" role="img" aria-label="纯 Rust VecSim 线程扩展曲线"><text x="52" y="22" font-size="12" font-weight="600" fill="var(--ef-fg)">纯引擎吞吐 (k dec/s)</text><line x1="52.0" x2="562.0" y1="188.0" y2="188.0" stroke="var(--ef-border)" stroke-width="1"/><text x="44.0" y="191.5" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">0</text><line x1="52.0" x2="562.0" y1="151.5" y2="151.5" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="44.0" y="155.0" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">30</text><line x1="52.0" x2="562.0" y1="115.0" y2="115.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="44.0" y="118.5" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">60</text><line x1="52.0" x2="562.0" y1="78.5" y2="78.5" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="44.0" y="82.0" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">90</text><line x1="52.0" x2="562.0" y1="42.0" y2="42.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="44.0" y="45.5" text-anchor="end" font-size="10.5" fill="var(--ef-muted)">120</text><path d="M52.0,170.3 L154.0,122.8 L290.0,79.9 L562.0,49.5" fill="none" stroke="var(--ef-teal)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="52.0" cy="170.3" r="3.3" fill="var(--ef-teal)"/><text x="52.0" y="204.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">1 线程</text><text x="60.0" y="182.3" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">14.6k</text><circle cx="154.0" cy="122.8" r="3.3" fill="var(--ef-teal)"/><text x="154.0" y="204.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">4 线程</text><text x="148.0" y="113.8" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">53.6k</text><circle cx="290.0" cy="79.9" r="3.3" fill="var(--ef-teal)"/><text x="290.0" y="204.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">8 线程</text><text x="284.0" y="70.9" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">88.9k</text><circle cx="562.0" cy="49.5" r="4.2" fill="var(--ef-teal)"/><text x="562.0" y="204.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">16 线程</text><text x="572.0" y="47.5" font-size="11.5" font-weight="700" fill="var(--ef-teal)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">113.8k dec/s</text><text x="572.0" y="62.5" font-size="10.5" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">2,392 局/s</text><line x1="290.0" x2="290.0" y1="79.9" y2="96.1" stroke="var(--ef-blue)" stroke-width="1.5" stroke-dasharray="3,2"/><polygon points="290.0,91.3 294.8,96.1 290.0,100.9 285.2,96.1" fill="var(--ef-blue)"/><text x="300.0" y="100.1" font-size="10.8" font-weight="600" fill="var(--ef-blue)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="4">Afterstate 75.6k (288.8k 态/s)</text><text x="307.0" y="219.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">CPU 并发线程数</text></svg>
+  <svg class="ef-svg ef-panel-gap" viewBox="0 0 712 188" role="img" aria-label="RTX 3050 端到端闭环吞吐阶梯对比"><text x="188" y="22" font-size="12" font-weight="600" fill="var(--ef-fg)">RTX 3050 闭环采样吞吐 (dec/s)</text><line x1="188.0" x2="188.0" y1="36.0" y2="162.0" stroke="var(--ef-border)" stroke-width="1"/><text x="188.0" y="177.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">0</text><line x1="282.5" x2="282.5" y1="36.0" y2="162.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="282.5" y="177.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">150</text><line x1="377.0" x2="377.0" y1="36.0" y2="162.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="377.0" y="177.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">300</text><line x1="471.5" x2="471.5" y1="36.0" y2="162.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="471.5" y="177.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">450</text><line x1="566.0" x2="566.0" y1="36.0" y2="162.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="566.0" y="177.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">600</text><line x1="188.0" x2="566.0" y1="162.0" y2="162.0" stroke="var(--ef-border)" stroke-width="1"/><text x="178.0" y="61.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">C# SpireHost · 修复前</text><line x1="188.0" x2="201.0" y1="57.0" y2="57.0" stroke="var(--ef-red)" stroke-opacity="0.78" stroke-width="11" stroke-linecap="butt"/><text x="578.0" y="61.0" font-size="11.2" font-weight="600" fill="var(--ef-fg)">20.6 dec/s (1.0×)</text><text x="178.0" y="91.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">C# SpireHost · 20M 教师</text><line x1="188.0" x2="327.0" y1="87.0" y2="87.0" stroke="var(--ef-muted)" stroke-opacity="0.65" stroke-width="11" stroke-linecap="butt"/><line x1="317.4" x2="335.5" y1="87.0" y2="87.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><line x1="317.4" x2="317.4" y1="83.0" y2="91.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><line x1="335.5" x2="335.5" y1="83.0" y2="91.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><text x="578.0" y="91.0" font-size="11.2" font-weight="600" fill="var(--ef-fg)">220.7 dec/s (10.7×)</text><text x="178.0" y="121.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">Rust slay_sim · 20M 教师</text><line x1="188.0" x2="404.8" y1="117.0" y2="117.0" stroke="var(--ef-blue)" stroke-opacity="0.92" stroke-width="11" stroke-linecap="butt"/><line x1="392.4" x2="419.0" y1="117.0" y2="117.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><line x1="392.4" x2="392.4" y1="113.0" y2="121.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><line x1="419.0" x2="419.0" y1="113.0" y2="121.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><text x="578.0" y="121.0" font-size="11.2" font-weight="600" fill="var(--ef-fg)">344.1 dec/s (16.7×)</text><text x="178.0" y="151.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">Rust slay_sim · 零外挂网</text><line x1="188.0" x2="551.0" y1="147.0" y2="147.0" stroke="var(--ef-teal)" stroke-opacity="1.00" stroke-width="11" stroke-linecap="butt"/><line x1="520.6" x2="551.0" y1="147.0" y2="147.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><line x1="520.6" x2="520.6" y1="143.0" y2="151.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><line x1="551.0" x2="551.0" y1="143.0" y2="151.0" stroke="var(--ef-fg)" stroke-width="1.5" opacity="0.75"/><circle cx="530.7" cy="147.0" r="3.2" fill="var(--ef-halo)" stroke="var(--ef-fg)" stroke-width="1.5"/><text x="530.7" y="138.0" text-anchor="middle" font-size="9.5" fill="var(--ef-muted)" paint-order="stroke" stroke="var(--ef-halo)" stroke-width="3">RL 543.9</text><text x="578.0" y="151.0" font-size="11.2" font-weight="600" fill="var(--ef-fg)">576.2 dec/s (28.0×)</text></svg>
+  <div class="ef-footer">
+    <figcaption class="ef-figcaption">图 4. 对齐后纯 Rust <code>VecSim</code> 多线程扩展曲线（上）与单张 RTX 3050 笔记本端到端闭环吞吐四阶梯对比（下）。下图中工字须标注各配置多角色或稳态波动区间，白色空心点为 <code>CleanSpireFormer</code> 在线 PPO 采样稳态中位数。</figcaption>
+    <details class="ef-more">
+      <summary>硬件规格与基准测试口径</summary>
+      <div class="ef-more-body">
+        <p><strong>纯引擎基准（上）：</strong><code>vecsim_bench_wave9.json</code>，6 角色 × 64 局（共 384 局随机合法策略，18,267 步）在笔记本 CPU（i7-12700H）测得；开启全手牌 Afterstate 时 8 线程仍维持 <code>75,571 dec/s</code> 与 <code>288,797 afterstates/s</code>。</p>
+        <p><strong>闭环实测（下）：</strong>全部在同机 RTX 3050 (4 GB VRAM) + WSL2 实测。C# 20M 教师取自 <code>dev1000</code> 采集稳态（战士 <code>220.7</code>，全六角色 <code>205.4–234.2 dec/s</code>）；Rust 20M 教师取自 Stage 3 全量未续跑基线 <code>s1000_stage3_w0</code>（<code>869,254</code> 步 / <code>2,526.3s = 344.1 dec/s</code>，六角色 <code>324.4–366.7 dec/s</code>）；零外挂 <code>CleanSpireFormer</code>（7.91M）KD <code>dev256</code> 闭环评测达 <code>576.15 dec/s</code>（3,158 局/h），在线 RL 48 并发稳态采样中位 <code>543.89 dec/s</code>（<code>528.0–570.8 dec/s</code>）。</p>
+      </div>
+    </details>
+  </div>
+</figure>
+</body>
+</html>

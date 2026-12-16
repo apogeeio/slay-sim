@@ -1,0 +1,1630 @@
+{
+  "stage": "s6000",
+  "tag": "s6000_stage1_final",
+  "score_policy": false,
+  "elapsed_s": 4066.86,
+  "episodes_target": 6000,
+  "episodes": 6000,
+  "zero_div": 5996,
+  "zero_div_pct": 99.93,
+  "steps_checked": 5268746,
+  "zero_diff_pct": 99.9,
+  "unique_diff_keys_total": 111,
+  "proto_error_count": 0,
+  "proto_errors_sample": [],
+  "scored_steps": 0,
+  "top1_pct": null,
+  "mean_kl": null,
+  "roles": {
+    "IRONCLAD": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 750960,
+      "zero_diff_pct": 99.93,
+      "elapsed_s": 546.73
+    },
+    "SILENT": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 1000,
+      "steps": 1003273,
+      "zero_diff_pct": 99.87,
+      "elapsed_s": 763.91
+    },
+    "DEFECT": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 1000,
+      "steps": 908987,
+      "zero_diff_pct": 99.96,
+      "elapsed_s": 727.16
+    },
+    "REGENT": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 919698,
+      "zero_diff_pct": 99.93,
+      "elapsed_s": 732.81
+    },
+    "NECROBINDER": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 929054,
+      "zero_diff_pct": 99.87,
+      "elapsed_s": 723.69
+    },
+    "FOOL": {
+      "episodes": 1000,
+      "target": 1000,
+      "zero_div": 999,
+      "steps": 756774,
+      "zero_diff_pct": 99.86,
+      "elapsed_s": 572.55
+    }
+  },
+  "kind_summary": {},
+  "divergent_seeds": {
+    "IRONCLAD": [
+      "SW68Z6FM7WFN"
+    ],
+    "REGENT": [
+      "EU9W076Y2P1K"
+    ],
+    "NECROBINDER": [
+      "0NTEEB4HJVX5"
+    ],
+    "FOOL": [
+      "L99SSP6FT8W2"
+    ]
+  },
+  "divergence_clusters": [
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "IRONCLAD",
+      "kind": "COMBAT",
+      "encounter": "SPECTRAL_KNIGHT",
+      "prev_action": "END_TURN()",
+      "count": 1
+    },
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "REGENT",
+      "kind": "CARD_SELECT",
+      "encounter": "SPECTRAL_KNIGHT,MAGI_KNIGHT",
+      "prev_action": "SELECT_CARD(DEFEND_REGENT@CHOICE:3)",
+      "count": 1
+    },
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "NECROBINDER",
+      "kind": "COMBAT",
+      "encounter": "FOSSIL_STALKER",
+      "prev_action": "END_TURN()",
+      "count": 1
+    },
+    {
+      "type": "STATE_DIVERGENCE",
+      "role": "FOOL",
+      "kind": "COMBAT",
+      "encounter": "TORCH_HEAD_AMALGAM,QUEEN",
+      "prev_action": "SELECT_CARD(MOTIF+1@CHOICE:-1)",
+      "count": 1
+    }
+  ],
+  "divergences": [
+    {
+      "role": "IRONCLAD",
+      "seed": "SW68Z6FM7WFN",
+      "step": 523,
+      "floor": 42,
+      "kind": "COMBAT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 2,
+      "encounter": "SPECTRAL_KNIGHT",
+      "prev_action": "END_TURN()",
+      "details": {
+        "hand": [
+          [
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "INFERNAL_BLADE",
+              1
+            ],
+            [
+              "DEFEND_IRONCLAD",
+              0
+            ],
+            [
+              "RAGE",
+              0
+            ],
+            [
+              "ANGER",
+              0
+            ],
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "EXPECT_A_FIGHT",
+              0
+            ]
+          ],
+          [
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "INFERNAL_BLADE",
+              1
+            ],
+            [
+              "DEFEND_IRONCLAD",
+              0
+            ],
+            [
+              "RAGE",
+              0
+            ],
+            [
+              "ANGER",
+              0
+            ],
+            [
+              "POMMEL_STRIKE",
+              1
+            ],
+            [
+              "EXPECT_A_FIGHT",
+              0
+            ],
+            [
+              "IRON_WAVE",
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "role": "REGENT",
+      "seed": "EU9W076Y2P1K",
+      "step": 618,
+      "floor": 42,
+      "kind": "CARD_SELECT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 2,
+      "encounter": "SPECTRAL_KNIGHT,MAGI_KNIGHT",
+      "prev_action": "SELECT_CARD(DEFEND_REGENT@CHOICE:3)",
+      "details": {
+        "hand": [
+          [
+            [
+              "CRUSH_UNDER",
+              0
+            ],
+            [
+              "CONVERGENCE",
+              0
+            ],
+            [
+              "KINGLY_KICK",
+              0
+            ],
+            [
+              "STRIKE_REGENT",
+              0
+            ],
+            [
+              "STRIKE_REGENT",
+              0
+            ]
+          ],
+          [
+            [
+              "CRUSH_UNDER",
+              0
+            ],
+            [
+              "CONVERGENCE",
+              0
+            ],
+            [
+              "KINGLY_KICK",
+              0
+            ],
+            [
+              "STRIKE_REGENT",
+              0
+            ],
+            [
+              "BEGONE",
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "role": "NECROBINDER",
+      "seed": "0NTEEB4HJVX5",
+      "step": 68,
+      "floor": 8,
+      "kind": "COMBAT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 0,
+      "encounter": "FOSSIL_STALKER",
+      "prev_action": "END_TURN()",
+      "details": {
+        "enemies": [
+          [
+            [
+              "OSTY",
+              1,
+              1,
+              0
+            ],
+            [
+              "WUPPY",
+              2,
+              30,
+              0
+            ],
+            [
+              "FOSSIL_STALKER",
+              14,
+              55,
+              0
+            ]
+          ],
+          [
+            [
+              "OSTY",
+              1,
+              1,
+              0
+            ],
+            [
+              "WUPPY",
+              8,
+              30,
+              0
+            ],
+            [
+              "FOSSIL_STALKER",
+              14,
+              55,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "role": "FOOL",
+      "seed": "L99SSP6FT8W2",
+      "step": 834,
+      "floor": 49,
+      "kind": "COMBAT",
+      "type": "STATE_DIVERGENCE",
+      "act_index": 2,
+      "encounter": "TORCH_HEAD_AMALGAM,QUEEN",
+      "prev_action": "SELECT_CARD(MOTIF+1@CHOICE:-1)",
+      "details": {
+        "hand": [
+          [
+            [
+              "RUMMAGE",
+              0
+            ],
+            [
+              "ETERNAL_ARMOR",
+              1
+            ],
+            [
+              "KI_CHANT",
+              1
+            ],
+            [
+              "WAH_HAMMER",
+              0
+            ],
+            [
+              "KI_WHIP",
+              0
+            ],
+            [
+              "DEFEND_FOOL",
+              0
+            ],
+            [
+              "ASCENDERS_BANE",
+              0
+            ],
+            [
+              "DEEP_STRETCH",
+              1
+            ]
+          ],
+          [
+            [
+              "RUMMAGE",
+              0
+            ],
+            [
+              "ETERNAL_ARMOR",
+              1
+            ],
+            [
+              "KI_CHANT",
+              1
+            ],
+            [
+              "WAH_HAMMER",
+              0
+            ],
+            [
+              "KI_WHIP",
+              0
+            ],
+            [
+              "DEFEND_FOOL",
+              0
+            ],
+            [
+              "ASCENDERS_BANE",
+              0
+            ],
+            [
+              "DEEP_STRETCH",
+              1
+            ],
+            [
+              "KI_REST",
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "diff_leaderboard": [
+    {
+      "key": "VARS.SHAPE",
+      "steps": 1123,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8E7NEZRVHQQP",
+          "step": 570,
+          "floor": 46,
+          "kind": "EVENT",
+          "cs": [
+            62,
+            8
+          ],
+          "rs": [
+            60,
+            8
+          ]
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "49FUHEQKUY2N",
+          "step": 487,
+          "floor": 39,
+          "kind": "EVENT",
+          "cs": [
+            42,
+            8
+          ],
+          "rs": [
+            40,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.PHASE_KNOCKOUT_DMG",
+      "steps": 1097,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 8,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 117,
+          "rs": 125
+        }
+      ]
+    },
+    {
+      "key": "CALC_FOE.DMG_REACHABLE",
+      "steps": 1064,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 8,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 117,
+          "rs": 125
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC5.HP_DMG_REACHABLE",
+      "steps": 1060,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 8,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 117,
+          "rs": 125
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC6.DMG_TO_KNOCKOUT_GAP",
+      "steps": 993,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 336,
+          "rs": 328
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 218,
+          "rs": 210
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.VAR_OFF",
+      "steps": 888,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8E7NEZRVHQQP",
+          "step": 570,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 60,
+          "rs": -1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "49FUHEQKUY2N",
+          "step": 487,
+          "floor": 39,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 40,
+          "rs": -1
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.VAR_CNT",
+      "steps": 856,
+      "pct_steps": 0.02,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8E7NEZRVHQQP",
+          "step": 570,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 1,
+          "rs": 0
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "49FUHEQKUY2N",
+          "step": 487,
+          "floor": 39,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 1,
+          "rs": 0
+        }
+      ]
+    },
+    {
+      "key": "POT_CALC.HP_LOSS_MIN_WITH_POT",
+      "steps": 516,
+      "pct_steps": 0.01,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "Q4WW949AH31A",
+          "step": 59,
+          "floor": 6,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 12,
+          "rs": 8
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        }
+      ]
+    },
+    {
+      "key": "VARS.SHOWN",
+      "steps": 511,
+      "pct_steps": 0.01,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 4,
+          "rs": 11
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 1,
+          "cs": 4,
+          "rs": 11
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.BLOCK_REACHABLE",
+      "steps": 426,
+      "pct_steps": 0.01,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "8H3WHHK3VDRE",
+          "step": 566,
+          "floor": 48,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 42,
+          "rs": 48
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "8H3WHHK3VDRE",
+          "step": 567,
+          "floor": 48,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 42,
+          "rs": 48
+        }
+      ]
+    },
+    {
+      "key": "POWERS.APPLIER_ROW",
+      "steps": 403,
+      "pct_steps": 0.01,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "0E5AGBH6FX1W",
+          "step": 450,
+          "floor": 30,
+          "kind": "COMBAT",
+          "row": 4,
+          "cs": 0,
+          "rs": 1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "5EJMLBDYRQDV",
+          "step": 383,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 0,
+          "rs": 1
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.FLAGS",
+      "steps": 259,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "USBGLM9TY0NC",
+          "step": 608,
+          "floor": 37,
+          "kind": "SHOP",
+          "row": 8,
+          "cs": 0,
+          "rs": 16
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MM0VHCXS6AC1",
+          "step": 521,
+          "floor": 38,
+          "kind": "SHOP",
+          "row": 7,
+          "cs": 0,
+          "rs": 16
+        }
+      ]
+    },
+    {
+      "key": "RELICS.VAR_OFF",
+      "steps": 243,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 14,
+          "rs": 13
+        },
+        {
+          "role": "SILENT",
+          "seed": "48DAE67Z7997",
+          "step": 725,
+          "floor": 38,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 31,
+          "rs": 30
+        }
+      ]
+    },
+    {
+      "key": "CARDS.VAR_CNT",
+      "steps": 236,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 1,
+          "rs": 2
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 1,
+          "rs": 2
+        }
+      ]
+    },
+    {
+      "key": "CARDS.VAR_OFF",
+      "steps": 236,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 4,
+          "cs": 3,
+          "rs": 4
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 2,
+          "rs": 3
+        }
+      ]
+    },
+    {
+      "key": "CALC_TURN.HP_LOSS_MIN",
+      "steps": 224,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.HP_LOSS_MIN_IF_FACE_FLIPPED",
+      "steps": 219,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "FOE_CALC5.MAX_HITS_REACHABLE",
+      "steps": 217,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 832,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 1,
+          "rs": 2
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "ZV6688TCJAPS",
+          "step": 835,
+          "floor": 49,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 12,
+          "rs": 13
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.ORB_HP_LOSS_MIN",
+      "steps": 213,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "TURN_CALC6.SUMMON_HP_LOSS_MIN",
+      "steps": 196,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "KBXSZTJPZAX9",
+          "step": 793,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 0,
+          "rs": 24
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "LTJVRRG1H2ZI",
+          "step": 300,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 0,
+          "rs": 4
+        }
+      ]
+    },
+    {
+      "key": "POTIONS.VAR_OFF",
+      "steps": 191,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 46,
+          "rs": 44
+        },
+        {
+          "role": "SILENT",
+          "seed": "48DAE67Z7997",
+          "step": 725,
+          "floor": 38,
+          "kind": "EVENT",
+          "row": 0,
+          "cs": 53,
+          "rs": 52
+        }
+      ]
+    },
+    {
+      "key": "VARS.BASE",
+      "steps": 171,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 4,
+          "rs": 11
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 1,
+          "cs": 4,
+          "rs": 11
+        }
+      ]
+    },
+    {
+      "key": "VARS.ENCHANTED",
+      "steps": 171,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 4,
+          "rs": 11
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 1,
+          "cs": 4,
+          "rs": 11
+        }
+      ]
+    },
+    {
+      "key": "POT_CALC.FLAGS",
+      "steps": 165,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "MPQ9ZA5RBQWN",
+          "step": 284,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 33413,
+          "rs": 645
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "MPQ9ZA5RBQWN",
+          "step": 285,
+          "floor": 27,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 33413,
+          "rs": 645
+        }
+      ]
+    },
+    {
+      "key": "POWERS.VAR_OFF",
+      "steps": 165,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "REGENT",
+          "seed": "ZCVGSUP9JZTD",
+          "step": 640,
+          "floor": 37,
+          "kind": "COMBAT",
+          "row": 8,
+          "cs": 34,
+          "rs": 33
+        },
+        {
+          "role": "REGENT",
+          "seed": "ZCVGSUP9JZTD",
+          "step": 641,
+          "floor": 37,
+          "kind": "COMBAT",
+          "row": 12,
+          "cs": 33,
+          "rs": 32
+        }
+      ]
+    },
+    {
+      "key": "CARDS.SHAPE",
+      "steps": 153,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "cs": [
+            25,
+            25
+          ],
+          "rs": [
+            24,
+            25
+          ]
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "cs": [
+            16,
+            25
+          ],
+          "rs": [
+            15,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "CARDS.KEYWORD_BITS",
+      "steps": 128,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "H7A4214R8JCP",
+          "step": 527,
+          "floor": 40,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": 10,
+          "rs": 2
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "HJTEL9E4V3LV",
+          "step": 584,
+          "floor": 45,
+          "kind": "CARD_SELECT",
+          "row": 56,
+          "cs": 20,
+          "rs": 0
+        }
+      ]
+    },
+    {
+      "key": "CARDS.POS",
+      "steps": 124,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": -1,
+          "rs": 0
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": -1,
+          "rs": 0
+        }
+      ]
+    },
+    {
+      "key": "VARS.VAR_ID",
+      "steps": 121,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 27,
+          "rs": 59
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 27,
+          "rs": 59
+        }
+      ]
+    },
+    {
+      "key": "CARDS.CARD_ID",
+      "steps": 120,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 124,
+          "rs": 549
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 124,
+          "rs": 549
+        }
+      ]
+    },
+    {
+      "key": "VARS.OWNER_ROW",
+      "steps": 118,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 4,
+          "rs": 3
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 3,
+          "rs": 2
+        }
+      ]
+    },
+    {
+      "key": "CARDS.UPGRADE_LEVEL",
+      "steps": 114,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 718,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 3,
+          "cs": 0,
+          "rs": 1
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "JAHF77CS017A",
+          "step": 719,
+          "floor": 43,
+          "kind": "COMBAT",
+          "row": 2,
+          "cs": 0,
+          "rs": 1
+        }
+      ]
+    },
+    {
+      "key": "CARDS.ENERGY_COST",
+      "steps": 113,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "F3RHW2ZSKEQD",
+          "step": 612,
+          "floor": 38,
+          "kind": "CARD_SELECT",
+          "row": 32,
+          "cs": 1,
+          "rs": 0
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "H7A4214R8JCP",
+          "step": 527,
+          "floor": 40,
+          "kind": "COMBAT",
+          "row": 0,
+          "cs": -1,
+          "rs": 1
+        }
+      ]
+    },
+    {
+      "key": "CARD_X_CALC.TOTAL_DMG_BEST_FOE",
+      "steps": 98,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "P85S8TYPUQM6",
+          "step": 164,
+          "floor": 14,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 20,
+          "rs": 5
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "P85S8TYPUQM6",
+          "step": 165,
+          "floor": 14,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 20,
+          "rs": 5
+        }
+      ]
+    },
+    {
+      "key": "CARDS.LINK_ROW",
+      "steps": 82,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "FOOL",
+          "seed": "F1HW5ZMY7MHT",
+          "step": 385,
+          "floor": 33,
+          "kind": "CARD_SELECT",
+          "row": 24,
+          "cs": 9,
+          "rs": 6
+        },
+        {
+          "role": "FOOL",
+          "seed": "73BQGUHBTUEY",
+          "step": 847,
+          "floor": 49,
+          "kind": "CARD_SELECT",
+          "row": 27,
+          "cs": 11,
+          "rs": 9
+        }
+      ]
+    },
+    {
+      "key": "ACTIONS.SRC_ROW",
+      "steps": 79,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "REGENT",
+          "seed": "GDMJBQ60MS6X",
+          "step": 650,
+          "floor": 48,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 31,
+          "rs": 32
+        },
+        {
+          "role": "FOOL",
+          "seed": "N2FFQQAQCD09",
+          "step": 613,
+          "floor": 49,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 21,
+          "rs": 22
+        }
+      ]
+    },
+    {
+      "key": "PUB_CARD_META.ENERGY_COST",
+      "steps": 78,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "1FZZWATNBB67",
+          "step": 218,
+          "floor": 19,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 3,
+          "rs": 2
+        },
+        {
+          "role": "IRONCLAD",
+          "seed": "1FZZWATNBB67",
+          "step": 219,
+          "floor": 19,
+          "kind": "CARD_SELECT",
+          "row": 0,
+          "cs": 3,
+          "rs": 2
+        }
+      ]
+    },
+    {
+      "key": "GLOBAL.PROMPT_KEY",
+      "steps": 72,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "AEGQJCLRWK0K",
+          "step": 642,
+          "floor": 42,
+          "kind": "CARD_SELECT",
+          "cs": 8,
+          "rs": 0
+        },
+        {
+          "role": "REGENT",
+          "seed": "MRWNPJM6MC2N",
+          "step": 479,
+          "floor": 33,
+          "kind": "CARD_SELECT",
+          "cs": 51,
+          "rs": 16
+        }
+      ]
+    },
+    {
+      "key": "OPTIONS.REF_CNT",
+      "steps": 71,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "row": 2,
+          "cs": 2,
+          "rs": 0
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "row": 1,
+          "cs": 3,
+          "rs": 2
+        }
+      ]
+    },
+    {
+      "key": "REFS.SHAPE",
+      "steps": 71,
+      "pct_steps": 0.0,
+      "sum_kl": 0.0,
+      "mean_kl": 0.0,
+      "top1_misses": 0,
+      "examples": [
+        {
+          "role": "IRONCLAD",
+          "seed": "9KO5XPH82ZHQ",
+          "step": 659,
+          "floor": 46,
+          "kind": "EVENT",
+          "cs": [
+            2,
+            6
+          ],
+          "rs": [
+            0,
+            6
+          ]
+        },
+        {
+          "role": "SILENT",
+          "seed": "3UU4SPC4630Q",
+          "step": 346,
+          "floor": 23,
+          "kind": "EVENT",
+          "cs": [
+            7,
+            6
+          ],
+          "rs": [
+            6,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "worst_25_steps": []
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图 3. 全量 6,000 局三阶段硬门禁与六角色闭环对照</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ef-fg: var(--foreground, var(--ink, #202124));
+  --ef-fg-2: var(--foreground, var(--ink-2, #3C4043));
+  --ef-muted: var(--muted-foreground, var(--ink-3, #5F6368));
+  --ef-border: var(--border, var(--rule, #DADCE0));
+  --ef-rule-soft: var(--border, rgba(128, 128, 128, 0.22));
+  --ef-surface-subtle: var(--muted, var(--paper-2, #F8F9FA));
+  --ef-halo: var(--background, var(--paper, #FFFFFF));
+
+  --ef-teal: #00897B;
+  --ef-blue: #1A73E8;
+  --ef-amber: #E37400;
+  --ef-red: var(--destructive, #D93025);
+  --ef-track: rgba(128, 128, 128, 0.22);
+
+  --c-DEFECT: #1A73E8;
+  --c-SILENT: #1E8E3E;
+  --c-REGENT: #EA580C;
+  --c-IRONCLAD: #D93025;
+  --c-NECROBINDER: #8E24AA;
+  --c-FOOL: #C99700;
+
+  --ef-sans: var(--font-sans, 'Hanken Grotesk', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif);
+  --ef-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ef-rule-soft: rgba(255, 255, 255, 0.14);
+    --ef-teal: #2DD4BF;
+    --ef-blue: #8AB4F8;
+    --ef-amber: #FB923C;
+    --ef-red: #F87171;
+    --ef-track: rgba(255, 255, 255, 0.16);
+    --ef-halo: var(--background, var(--paper, #181A1C));
+
+    --c-DEFECT: #60A5FA;
+    --c-SILENT: #4ADE80;
+    --c-REGENT: #FB923C;
+    --c-IRONCLAD: #F87171;
+    --c-NECROBINDER: #C084FC;
+    --c-FOOL: #FACC15;
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --ef-teal: #00897B;
+  --ef-blue: #1A73E8;
+  --ef-amber: #E37400;
+  --ef-red: #D93025;
+  --ef-track: rgba(128, 128, 128, 0.22);
+  --ef-halo: var(--paper, #FFFFFF);
+}
+
+html[data-theme="dark"],
+body.quarto-dark {
+  color-scheme: dark;
+  --ef-rule-soft: rgba(255, 255, 255, 0.14);
+  --ef-teal: #2DD4BF;
+  --ef-blue: #8AB4F8;
+  --ef-amber: #FB923C;
+  --ef-red: #F87171;
+  --ef-track: rgba(255, 255, 255, 0.16);
+  --ef-halo: var(--paper, #181A1C);
+  --c-DEFECT: #60A5FA;
+  --c-SILENT: #4ADE80;
+  --c-REGENT: #FB923C;
+  --c-IRONCLAD: #F87171;
+  --c-NECROBINDER: #C084FC;
+  --c-FOOL: #FACC15;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* T3 html_render rule: no background, border, outer padding, vh, or height: 100% on html/body */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ef-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ef-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+figure.ef-figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ef-title {
+  margin: 0 0 10px;
+  font-family: var(--ef-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ef-fg);
+}
+
+.ef-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ef-fg);
+}
+
+.ef-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ef-legend code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+
+.ef-legend-line {
+  width: 18px;
+  height: 2.5px;
+}
+
+.ef-legend-dash {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--ef-blue);
+}
+
+.ef-legend-circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ef-legend-hollow {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.8px solid var(--ef-muted);
+  background: var(--ef-halo);
+}
+
+.ef-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--ef-sans);
+}
+
+.ef-svg text {
+  font-family: var(--ef-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-svg .mono {
+  font-family: var(--ef-mono);
+}
+
+.ef-panel-gap {
+  margin-top: 14px;
+}
+
+.ef-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--ef-border);
+  border-bottom: 1px solid var(--ef-rule-soft);
+}
+
+.ef-kpi-item dt {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ef-muted);
+}
+
+.ef-kpi-item dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ef-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ef-kpi-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .ef-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ef-bar-block {
+  margin: 10px 0 4px;
+}
+
+.ef-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-bar-head strong {
+  color: var(--ef-fg);
+  font-weight: 600;
+}
+
+.ef-bar {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.ef-bar-teal { background: var(--ef-teal); }
+.ef-bar-amber { background: var(--ef-amber); }
+.ef-bar-red { background: var(--ef-red); }
+
+.ef-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  vertical-align: -1px;
+  margin: 0 4px 0 10px;
+}
+
+.ef-swatch:first-child {
+  margin-left: 0;
+}
+
+.ef-bar-caption {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ef-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-footer {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--ef-border);
+}
+
+.ef-figcaption {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ef-muted);
+}
+
+.ef-figcaption code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+
+.ef-more {
+  margin-top: 6px;
+}
+
+.ef-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  padding: 2px 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ef-muted);
+  user-select: none;
+}
+
+.ef-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ef-more summary::before {
+  content: "▸";
+  font-size: 10.5px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.ef-more[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.ef-more summary:hover {
+  color: var(--ef-fg);
+}
+
+.ef-more-body {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-left: 11px;
+  border-left: 2px solid var(--ef-rule-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ef-muted);
+}
+
+.ef-more-body p {
+  margin: 0;
+}
+
+.ef-more-body strong {
+  color: var(--ef-fg);
+  font-weight: 600;
+}
+
+.ef-more-body code {
+  font-family: var(--ef-mono);
+  font-size: 0.92em;
+}
+</style>
+</head>
+<body>
+<figure class="ef-figure">
+  <h4 class="ef-title">图 3. 全量 6,000 局三阶段硬门禁与六角色闭环对照</h4>
+  <dl class="ef-kpi-row">
+  <div class="ef-kpi-item">
+    <dt>Stage 1 · 观测 0-Diff</dt>
+    <dd>99.90%<span class="ef-kpi-sub">Zero-Div 5,996/6,000 (99.93%)</span></dd>
+  </div>
+  <div class="ef-kpi-item">
+    <dt>Stage 2 · 动作 Top-1 (bf16)</dt>
+    <dd>99.9947%<span class="ef-kpi-sub">fp32 99.9958% · KL 1.58e-05</span></dd>
+  </div>
+  <div class="ef-kpi-item">
+    <dt>Stage 3 · 同步局一致</dt>
+    <dd>5,995 / 6,000<span class="ef-kpi-sub">99.9167% · 抽检 60/60</span></dd>
+  </div>
+  <div class="ef-kpi-item">
+    <dt>6,000 局闭环胜率</dt>
+    <dd>91.67% vs 91.77%<span class="ef-kpi-sub">Rust vs C# · -0.10 pp</span></dd>
+  </div>
+</dl>
+  <div class="ef-legend">
+    <span class="ef-legend-item"><span class="ef-legend-hollow"></span><span>C# <code>SpireHost</code> 原始切片胜率</span></span>
+    <span class="ef-legend-item"><span class="ef-legend-circle" style="background:var(--ef-fg);"></span><span>Rust <code>slay_sim</code> 闭环胜率（按职业着色）</span></span>
+  </div>
+  <svg class="ef-svg" viewBox="0 0 712 274" role="img" aria-label="六角色闭环胜率哑铃对照与逐局同步一致数"><text x="96" y="20" font-size="12" font-weight="600" fill="var(--ef-fg)">闭环胜率 (%)</text><text x="502" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--ef-muted)">C#</text><text x="562" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--ef-muted)">Rust</text><text x="618" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--ef-muted)">Δ (pp)</text><text x="706" y="20" text-anchor="end" font-size="11" font-weight="600" fill="var(--ef-muted)">同步一致</text><line x1="96.0" x2="96.0" y1="36.0" y2="248.0" stroke="var(--ef-border)" stroke-width="1"/><text x="96.0" y="264.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">80%</text><line x1="183.0" x2="183.0" y1="36.0" y2="248.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="183.0" y="264.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">85%</text><line x1="270.0" x2="270.0" y1="36.0" y2="248.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="270.0" y="264.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">90%</text><line x1="357.0" x2="357.0" y1="36.0" y2="248.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="357.0" y="264.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">95%</text><line x1="444.0" x2="444.0" y1="36.0" y2="248.0" stroke="var(--ef-rule-soft)" stroke-width="1"/><text x="444.0" y="264.0" text-anchor="middle" font-size="10.5" fill="var(--ef-muted)">100%</text><line x1="96.0" x2="444.0" y1="248.0" y2="248.0" stroke="var(--ef-border)" stroke-width="1"/><text x="86.0" y="60.0" text-anchor="end" font-size="12" font-weight="500" fill="var(--ef-fg)">故障机器人</text><circle cx="355.3" cy="56.0" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="355.3" cy="56.0" r="4.6" fill="var(--c-DEFECT)"/><text x="502" y="60.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">94.9%</text><text x="562" y="60.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">94.9%</text><text x="618" y="60.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">0.0</text><text x="706" y="60.0" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-teal)">1,000/1,000</text><text x="86.0" y="88.0" text-anchor="end" font-size="12" font-weight="500" fill="var(--ef-fg)">静默猎手</text><line x1="346.6" x2="339.6" y1="84.0" y2="84.0" stroke="var(--c-SILENT)" stroke-width="2" opacity="0.75"/><circle cx="346.6" cy="84.0" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="339.6" cy="84.0" r="4.6" fill="var(--c-SILENT)"/><text x="502" y="88.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">94.4%</text><text x="562" y="88.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">94.0%</text><text x="618" y="88.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">-0.4</text><text x="706" y="88.0" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-fg)">998/1,000</text><text x="86.0" y="116.0" text-anchor="end" font-size="12" font-weight="500" fill="var(--ef-fg)">储君</text><line x1="341.3" x2="343.1" y1="112.0" y2="112.0" stroke="var(--c-REGENT)" stroke-width="2" opacity="0.75"/><circle cx="341.3" cy="112.0" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="343.1" cy="112.0" r="4.6" fill="var(--c-REGENT)"/><text x="502" y="116.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">94.1%</text><text x="562" y="116.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">94.2%</text><text x="618" y="116.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">+0.1</text><text x="706" y="116.0" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-fg)">999/1,000</text><text x="86.0" y="144.0" text-anchor="end" font-size="12" font-weight="500" fill="var(--ef-fg)">铁甲战士</text><line x1="304.8" x2="297.8" y1="140.0" y2="140.0" stroke="var(--c-IRONCLAD)" stroke-width="2" opacity="0.75"/><circle cx="304.8" cy="140.0" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="297.8" cy="140.0" r="4.6" fill="var(--c-IRONCLAD)"/><text x="502" y="144.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">92.0%</text><text x="562" y="144.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">91.6%</text><text x="618" y="144.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">-0.4</text><text x="706" y="144.0" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-fg)">999/1,000</text><text x="86.0" y="172.0" text-anchor="end" font-size="12" font-weight="500" fill="var(--ef-fg)">亡灵契约师</text><line x1="299.6" x2="301.3" y1="168.0" y2="168.0" stroke="var(--c-NECROBINDER)" stroke-width="2" opacity="0.75"/><circle cx="299.6" cy="168.0" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="301.3" cy="168.0" r="4.6" fill="var(--c-NECROBINDER)"/><text x="502" y="172.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">91.7%</text><text x="562" y="172.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">91.8%</text><text x="618" y="172.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">+0.1</text><text x="706" y="172.0" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-teal)">1,000/1,000</text><text x="86.0" y="200.0" text-anchor="end" font-size="12" font-weight="500" fill="var(--ef-fg)">愚者</text><circle cx="156.9" cy="196.0" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="156.9" cy="196.0" r="4.6" fill="var(--c-FOOL)"/><text x="502" y="200.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">83.5%</text><text x="562" y="200.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-fg)">83.5%</text><text x="618" y="200.0" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--ef-muted)">0.0</text><text x="706" y="200.0" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-fg)">999/1,000</text><line x1="12" x2="706" y1="214.0" y2="214.0" stroke="var(--ef-border)" stroke-width="1"/><text x="86.0" y="232.6" text-anchor="end" font-size="12" font-weight="700" fill="var(--ef-fg)">全职业均值</text><line x1="300.8" x2="299.1" y1="228.6" y2="228.6" stroke="var(--ef-fg)" stroke-width="2" opacity="0.75"/><circle cx="300.8" cy="228.6" r="4.6" fill="var(--ef-halo)" stroke="var(--ef-muted)" stroke-width="1.9"/><circle cx="299.1" cy="228.6" r="4.6" fill="var(--ef-fg)"/><text x="502" y="232.6" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ef-muted)">91.77%</text><text x="562" y="232.6" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ef-fg)">91.67%</text><text x="618" y="232.6" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ef-muted)">-0.10</text><text x="706" y="232.6" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ef-fg)">5,995/6,000</text></svg>
+  <div class="ef-bar-block">
+  <div class="ef-bar-head">
+    <span>原始胜负分歧拆解（<code>6,000</code> 局中初筛 <code>76</code> 局）</span>
+    <strong>同步裁决净分歧 5 / 6,000 (0.083%)</strong>
+  </div>
+  <div class="ef-bar" aria-label="76局原始差异归因条">
+    <div class="ef-bar-teal" style="width:47.37%"></div>
+    <div class="ef-bar-amber" style="width:46.05%"></div>
+    <div class="ef-bar-red" style="width:6.58%"></div>
+  </div>
+  <p class="ef-bar-caption">
+    <span class="ef-swatch" style="background:var(--ef-teal)"></span>同批重放还原一致 <strong>36</strong> 局 (47.4%)
+    <span class="ef-swatch" style="background:var(--ef-amber)"></span><code>bf16</code> 动态合批 1-ULP 抖动 <strong>35</strong> 局 (46.1%)
+    <span class="ef-swatch" style="background:var(--ef-red)"></span>真实策略分歧 <strong>5</strong> 局 (6.6%)
+  </p>
+</div>
+  <div class="ef-footer">
+    <figcaption class="ef-figcaption">图 3. 全量 <code>s6000</code> 三阶段门禁总览（上）、六角色 A10 闭环胜率哑铃对照（中）及 76 局初筛胜负差异的同步裁决归因（下）。</figcaption>
+    <details class="ef-more">
+      <summary>Layer 2 同步裁决与 <code>bf16</code> 动态合批说明</summary>
+      <div class="ef-more-body">
+        <p><strong>Stage 2 等态审计：</strong><code>6,000</code> 步完全等态步验证 <code>Top-1 = 100.0%</code>（<code>max_ld = 0.0</code> in <code>bf16</code>, <code>8.11e-6</code> in <code>fp32</code>）；双引擎 <code>5,268,746</code> 步非强迫动作下 <code>mean_floor = 47.86 vs 47.86</code>，<code>mean_steps = 878.7 vs 878.4</code>，截断/熔断均为 <code>0</code>。</p>
+        <p><strong><code>bf16</code> 合批蝴蝶效应：</strong>对初筛全部 <code>76</code> 局差异、<code>4</code> 局 Stage 1 分歧与 <code>60</code> 局随机抽检（合计 <code>140</code> 局）启动同批同步双机裁决，其中 <code>35</code> 局在 <code>batch=1</code> 单步复验中连同 C# 自身同步翻转，证实为动态合批引起的 1-ULP 浮点舍入差异，真实残余策略分歧仅 <code>5</code> 局。</p>
+      </div>
+    </details>
+  </div>
+</figure>
+</body>
+</html>

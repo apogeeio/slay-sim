@@ -1,0 +1,9 @@
+# Stage 2 策略动作/KL 对齐推进账本（目标：`Paired Top-1 >= 99.9%` & `Worst-Case Top-1 >= 99.9%`）
+
+| 轮次 (Wave) | 验证集 (`stage/tag`) | 零偏离 (`Zero-Div`) | `Sample-Eq%` | Paired Top-1 (`bf16` / `fp32`) | Worst-Case Top-1 (`bf16` / `fp32`) | Mean KL (`bf16`) | `Bucket B` | 耗时 | 说明 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `s12_stage2_w0` | `s12/s12_stage2_w0` | 12/12 (100.00%) | 99.9814% | 100.0000% / 100.0000% | 100.0000% / 100.0000% | 0.0000087 | 2 | 326.6s | Stage 2 s12 full-audit baseline (100% GPU scored) ｜ Top3 KL: VARS.SHAPE(KL=0.09309,miss=0), OPTIONS.VAR_OFF(KL=0.09309,miss=0), OPTIONS.VAR_CNT(KL=0.09309,miss=0) |
+| `s96_stage2_w0` | `s96/s96_stage2_w0` | 96/96 (100.00%) | 99.9763% | 100.0000% / 100.0000% | 100.0000% / 100.0000% | 0.0000097 | 20 | 166.8s | Stage 2 s96 cached ladder check ｜ Top3 KL: VARS.SHAPE(KL=0.82073,miss=0), OPTIONS.VAR_OFF(KL=0.82073,miss=0), OPTIONS.VAR_CNT(KL=0.82073,miss=0) |
+| `s256_stage2_w0` | `s256/s256_stage2_w0` | 256/256 (100.00%) | 99.9479% | 99.9982% / 99.9991% | 99.9982% / 99.9991% | 0.0000110 | 115 | 285.4s | Stage 2 s256 cached ladder check ｜ Top3 KL: VARS.SHAPE(KL=2.13811,miss=4), OPTIONS.VAR_OFF(KL=2.13712,miss=4), OPTIONS.VAR_CNT(KL=2.13372,miss=4) |
+| `s1000_stage2_w0` | `s1000/s1000_stage2_w0` | 1000/1000 (100.00%) | 99.9213% | 99.9955% / 99.9964% | 99.9820% / 99.9829% | 0.0000122 | 685 | 901.6s | Stage 2 s1000 cached ladder gate ｜ Top3 KL: VARS.SHAPE(KL=7.77716,miss=19), OPTIONS.VAR_OFF(KL=7.58786,miss=18), OPTIONS.VAR_CNT(KL=7.57749,miss=18) |
+| `s6000_stage2_final` | `s6000/s6000_stage2_final` | 5996/6000 (99.93%) | 99.9012% | 99.9947% / 99.9958% | 99.9618% / 99.9629% | 0.0000158 | 5208 | 4607.8s | Stage 2 final full uncached s6000 verification ｜ Top3 KL: VARS.SHAPE(KL=43.5881,miss=101), OPTIONS.VAR_OFF(KL=38.02392,miss=89), OPTIONS.VAR_CNT(KL=37.01995,miss=89) |
